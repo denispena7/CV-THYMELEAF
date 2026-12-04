@@ -1,0 +1,241 @@
+
+@charset "UTF-8";
+
+/* ==============================
+   1. VARIABLES Y CONFIGURACIÓN
+   ============================== */
+
+:root {
+    --color-primary: #1d416b;
+    --color-primary-hover: #163454;
+    --color-secondary: #2e83bd;
+
+    --color-background: #f3f7fb;
+    --color-surface: #ffffff;
+
+    --color-text: #263445;
+    --color-text-secondary: #718096;
+
+    --color-border: #dce5ed;
+    --color-focus: rgba(46, 131, 189, 0.2);
+
+    --border-radius: 14px;
+    --shadow: 0 12px 35px rgba(29, 65, 107, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ==============================
+   2. ESTILOS GENERALES
+   ============================== */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(46, 131, 189, 0.09),
+            transparent 35%
+        ),
+        var(--color-background);
+    color: var(--color-text);
+}
+
+/* ==============================
+   3. CONTENEDOR PRINCIPAL
+   ============================== */
+
+main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    padding: 2.75rem 2.5rem;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid rgba(220, 229, 237, 0.9);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+}
+
+/* ==============================
+   4. IDENTIDAD ALTAIR Y TÍTULOS
+   ============================== */
+
+.login-container::before {
+    content: "ALTAIR";
+    display: block;
+
+    margin-bottom: 2.5rem;
+
+    color: var(--color-primary);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+}
+
+.login-container h1 {
+    margin: 0 0 0.65rem;
+
+    color: var(--color-text);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.login-container p {
+    margin: 0 0 2rem;
+
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ==============================
+   5. CAMPOS DEL FORMULARIO
+   ============================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    margin-bottom: 1.4rem;
+}
+
+.form-group label {
+    color: var(--color-text);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.8rem 1rem;
+
+    background-color: #fbfcfe;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #a0adba;
+}
+
+.form-group input:hover {
+    border-color: #aebfce;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px var(--color-focus);
+}
+
+/* ==============================
+   6. BOTÓN DE ACCESO
+   ============================== */
+
+button {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 0.5rem;
+    padding: 0.85rem 1rem;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: var(--color-primary);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: 0 5px 14px rgba(29, 65, 107, 0.2);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ==============================
+   7. ACCESIBILIDAD
+   ============================== */
+
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+/* ==============================
+   8. DISEÑO RESPONSIVE
+   ============================== */
+
+@media (max-width: 480px) {
+    main {
+        padding: 1rem;
+    }
+
+    .login-container {
+        padding: 2rem 1.5rem;
+        border-radius: 14px;
+    }
+
+    .login-container::before {
+        margin-bottom: 2rem;
+    }
+
+    .login-container h1 {
+        font-size: 1.55rem;
+    }
+}
+
+/* ==============================
+   9. MOVIMIENTO REDUCIDO
+   ============================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
