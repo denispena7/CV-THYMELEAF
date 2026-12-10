@@ -4,30 +4,29 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import edu.altair.cv.dtos.CvForm;
-import edu.altair.cv.models.Usuario;
-import edu.altair.cv.repositories.AptitudRepository;
-import edu.altair.cv.repositories.ExperienciaRepository;
-import edu.altair.cv.repositories.FormacionRepository;
-import edu.altair.cv.repositories.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
 public class CvService
 {
-	private final UsuarioRepository userRepo;
-	private final ExperienciaRepository expRepo;
-	private final FormacionRepository formRepo;
-	private final AptitudRepository aptRepo;
+	private final UsuarioService userService;
+//	private final ExperienciaService expRepo;
+//	private final FormacionService formRepo;
+//	private final AptitudService aptRepo;
 	
 	@Transactional
-	public void guardarCV(Long idUsuario, CvForm cvForm)
+	public void guardarCV(Long usuarioId, CvForm cvForm)
 	{
-		Usuario usuario = userRepo.findById(idUsuario)
-	            .orElseThrow(() ->
-	                new RuntimeException("Usuario no encontrado"));
+//		Usuario usuario = userRepo.findByEmail(cvForm.getUsuario().getEmail())
+//	            .orElseThrow(() ->
+//	                new EntityNotFoundException("Usuario no encontrado"));
 		
-	    // 1. Actualizar datos personales del usuario
+        // 1. Actualizar datos del usuario
+		userService.actualizar(
+                usuarioId,
+                cvForm.getUsuario()
+        );
 
 	    // 2. Actualizar experiencias
 

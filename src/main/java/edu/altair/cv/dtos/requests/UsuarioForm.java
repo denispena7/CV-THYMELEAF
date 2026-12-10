@@ -11,6 +11,4 @@ public class UsuarioForm
     private String apellidos;
     private String telefono;
     private String email;
-    private String perfilPRofesional;
-    private String descripcion;
 }

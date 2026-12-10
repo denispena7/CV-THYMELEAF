@@ -15,6 +15,9 @@ import lombok.Setter;
 public class CvForm
 {
     private UsuarioForm usuario = new UsuarioForm();
+    
+    private String perfilPRofesional;
+    private String descripcion;
 
     private List<ExperienciaForm> experiencias = new ArrayList<>();
 

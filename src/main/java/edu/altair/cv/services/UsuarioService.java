@@ -5,6 +5,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import edu.altair.cv.dtos.requests.UsuarioForm;
 import edu.altair.cv.dtos.responses.UsuarioRespForm;
+import edu.altair.cv.exceptions.EntityNotFoundException;
+import edu.altair.cv.mappers.UsuarioMapper;
 import edu.altair.cv.models.Usuario;
 import edu.altair.cv.repositories.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
@@ -14,26 +16,43 @@ import lombok.RequiredArgsConstructor;
 public class UsuarioService
 {
 	private final UsuarioRepository userRepo;
+	private final UsuarioMapper mapper;
 	
 	@Transactional(readOnly = true)
     public Usuario buscarPorEmail(String email) {
 
         return userRepo.findByEmail(email)
                 .orElseThrow(() ->
-                    new RuntimeException("Usuario no encontrado")
+                    new EntityNotFoundException("Usuario no encontrado")
                 );
     }
 	
-	@Transactional
-	public UsuarioRespForm actualizar(UsuarioForm dto) 
+	@Transactional(readOnly = true)
+	public UsuarioRespForm obtenerAlumno(Long usuarioId)
 	{
-	       Usuario usuario = userRepo.findByEmail(dto.getEmail())
-	            .orElseThrow(() -> new RuntimeException(
-	                    "Alumno no encontrado con el email: " + dto.getEmail()));
+	       Usuario usuario = userRepo.findById(usuarioId)
+	               .orElseThrow(() -> new EntityNotFoundException(
+	                       "Usuario no encontrado con el ID: " + usuarioId));
 
-	       Usuario guardado = userRepo.save(usuario);
-
-	  //     return mapper.toAlumnoResponseDto(guardado);
-	       return null;
+	       return mapper.toUsuarioResponseDto(usuario);
 	}
+	
+    @Transactional
+    public UsuarioRespForm actualizar(Long usuarioId, UsuarioForm dto) 
+    {
+
+        Usuario usuario = userRepo.findById(usuarioId)
+                .orElseThrow(() ->
+                    new EntityNotFoundException("Usuario no encontrado")
+                );
+
+        usuario.setNombre(dto.getNombre());
+        usuario.setApellidos(dto.getApellidos());
+        usuario.setTelefono(dto.getTelefono());
+        usuario.setEmail(dto.getEmail());
+
+        Usuario guardado = userRepo.save(usuario);
+
+        return mapper.toUsuarioResponseDto(guardado);
+    }
 }
