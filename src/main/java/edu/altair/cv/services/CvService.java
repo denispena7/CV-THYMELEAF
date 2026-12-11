@@ -4,6 +4,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import edu.altair.cv.dtos.CvForm;
+import edu.altair.cv.dtos.requests.AptitudForm;
+import edu.altair.cv.dtos.requests.ExperienciaForm;
+import edu.altair.cv.dtos.requests.FormacionForm;
+import edu.altair.cv.models.Usuario;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -11,27 +15,44 @@ import lombok.RequiredArgsConstructor;
 public class CvService
 {
 	private final UsuarioService userService;
-//	private final ExperienciaService expRepo;
-//	private final FormacionService formRepo;
-//	private final AptitudService aptRepo;
+	private final ExperienciaService experienciaService;
+	private final FormacionService formacionService;
+	private final AptitudService aptitudService;
 	
 	@Transactional
 	public void guardarCV(Long usuarioId, CvForm cvForm)
 	{
-//		Usuario usuario = userRepo.findByEmail(cvForm.getUsuario().getEmail())
-//	            .orElseThrow(() ->
-//	                new EntityNotFoundException("Usuario no encontrado"));
-		
-        // 1. Actualizar datos del usuario
-		userService.actualizar(
-                usuarioId,
-                cvForm.getUsuario()
-        );
+        // 1. Comprobar que el usuario existe
+        Usuario usuario = userService.buscarPorId(usuarioId);
 
-	    // 2. Actualizar experiencias
+        // 2. Procesar experiencias
+        for (ExperienciaForm exp : cvForm.getExperiencias()) 
+        {
+            if (exp.getId() == null) {
+                experienciaService.crear(usuario.getId(), exp);
+            } else {
+                experienciaService.actualizar(usuario.getId(), exp);
+            }
+        }
 
-	    // 3. Actualizar formaciones
+        // 3. Procesar formaciones
+        for (FormacionForm form : cvForm.getFormaciones())
+        {
+            if (form.getId() == null) {
+                formacionService.crear(usuario.getId(), form);
+            } else {
+                formacionService.actualizar(usuario.getId(), form);
+            }
+        }
 
-	    // 4. Actualizar aptitudes
+        // 4. Procesar aptitudes
+        for (AptitudForm apt : cvForm.getAptitudes()) 
+        {
+            if (apt.getId() == null) {
+                aptitudService.crear(usuario.getId(), apt);
+            } else {
+                aptitudService.actualizar(usuario.getId(), apt);
+            }
+        }
 	}
 }

@@ -35,4 +35,14 @@ public class ExperienciaMapper
 				exp.isEsActual()
 		);
 	}
+	
+    public void actualizarExperiencia(Experiencia exp, ExperienciaForm dto) 
+    {
+        exp.setPuesto(dto.getPuesto());
+        exp.setEmpresa(dto.getEmpresa());
+        exp.setCiudad(dto.getCiudad());
+        exp.setFechaInicio(dto.getFechaInicio());
+        exp.setFechaFin(dto.getFechaFin());
+        exp.setEsActual(dto.isEsActual());
+    }
 }

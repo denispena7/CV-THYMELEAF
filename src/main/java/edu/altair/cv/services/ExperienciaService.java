@@ -47,4 +47,29 @@ public class ExperienciaService
 
         return mapper.toExpResponseDto(guardado);
 	}
+	
+	@Transactional
+	public ExperienciaRespForm actualizar(Long idExp, ExperienciaForm dto) {
+
+	    Experiencia expExistente = expRepo.findById(idExp)
+	            .orElseThrow(() -> new EntityNotFoundException(
+	                    "Experiencia no encontrada con el ID: " + idExp));
+
+	    mapper.actualizarExperiencia(expExistente, dto);
+
+	    Experiencia actualizado = expRepo.save(expExistente);
+
+	    return mapper.toExpResponseDto(actualizado);
+	}
+
+	@Transactional
+	public void eliminar(Long id)
+	{
+       if (!expRepo.existsById(id)) {
+           throw new EntityNotFoundException(
+                   "Imposible eliminar. Experiencia no encontrada con el ID: " + id);
+       }
+
+       expRepo.deleteById(id);
+	}
 }

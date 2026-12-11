@@ -19,6 +19,15 @@ public class UsuarioService
 	private final UsuarioMapper mapper;
 	
 	@Transactional(readOnly = true)
+    public Usuario buscarPorId(Long id) {
+
+        return userRepo.findById(id)
+                .orElseThrow(() ->
+                    new EntityNotFoundException("Usuario no encontrado")
+                );
+    }
+	
+	@Transactional(readOnly = true)
     public Usuario buscarPorEmail(String email) {
 
         return userRepo.findByEmail(email)
