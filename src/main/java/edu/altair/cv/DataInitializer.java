@@ -1,7 +1,6 @@
 package edu.altair.cv;
 
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -14,8 +13,7 @@ import lombok.RequiredArgsConstructor;
 public class DataInitializer implements CommandLineRunner 
 {
     private final UsuarioRepository userRepo;
-    private final PasswordEncoder passwordEncoder =
-            new BCryptPasswordEncoder();
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public void run(String... args) {
