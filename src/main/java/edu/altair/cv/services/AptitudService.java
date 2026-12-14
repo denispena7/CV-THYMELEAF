@@ -24,9 +24,9 @@ public class AptitudService
 	private final AptitudMapper mapper;
 	
 	@Transactional(readOnly = true)
-	public List<AptitudRespForm> obtenerAptsUsuarios(Long idAlumno)
+	public List<AptitudRespForm> obtenerAptsUsuarios(Long idUsuario)
 	{
-		return aptRepo.findByAlumno_IdAlumno(idAlumno)
+		return aptRepo.findByUsuario_Id(idUsuario)
 	               .stream()
 	               .map(mapper::toAptResponseDto)
 	               .toList();

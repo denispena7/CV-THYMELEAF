@@ -10,4 +10,4 @@ import edu.altair.cv.models.Formacion;
 @Repository
 public interface FormacionRepository extends JpaRepository<Formacion, Long>{
 
-	List<Formacion> findByAlumno_IdAlumno(Long idAlumno);}
+	List<Formacion> findByUsuario_Id(Long idUsuario);}

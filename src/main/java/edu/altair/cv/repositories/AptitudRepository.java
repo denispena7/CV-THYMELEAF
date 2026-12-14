@@ -10,4 +10,5 @@ import edu.altair.cv.models.Aptitud;
 @Repository
 public interface AptitudRepository extends JpaRepository<Aptitud, Long>{
 
-	List<Aptitud> findByAlumno_IdAlumno(Long idAlumno);}
+	List<Aptitud> findByUsuario_Id(Long idUsuario);
+}

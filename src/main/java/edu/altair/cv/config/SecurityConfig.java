@@ -2,27 +2,49 @@ package edu.altair.cv.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+import edu.altair.cv.security.CustomUserDetailsService;
+
 @Configuration
-public class SecurityConfig
+public class SecurityConfig 
 {
-    // 1. Configuración del cifrado de contraseñas
+    // Codificador de contraseñas
     @Bean
-    public PasswordEncoder passwordEncoder() {
+    public PasswordEncoder passwordEncoder() 
+    {
         return new BCryptPasswordEncoder();
     }
 
-    // 2. Configuración de seguridad web
+    // Proveedor de autenticación
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
-            throws Exception {
+    public DaoAuthenticationProvider authenticationProvider(
+            CustomUserDetailsService userDetailsService,
+            PasswordEncoder passwordEncoder) 
+    {
 
+        DaoAuthenticationProvider provider =
+                new DaoAuthenticationProvider(userDetailsService);
+
+        provider.setPasswordEncoder(passwordEncoder);
+
+        return provider;
+    }
+
+    // Configuración de seguridad web
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            DaoAuthenticationProvider authenticationProvider)
+            throws Exception 
+    {
         http
-            // Reglas de acceso
+            .authenticationProvider(authenticationProvider)
+
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/login",
@@ -33,7 +55,6 @@ public class SecurityConfig
                 .anyRequest().authenticated()
             )
 
-            // Configuración del formulario de login
             .formLogin(form -> form
                 .loginPage("/login")
                 .loginProcessingUrl("/login")
@@ -44,7 +65,6 @@ public class SecurityConfig
                 .permitAll()
             )
 
-            // Configuración del cierre de sesión
             .logout(logout -> logout
                 .logoutUrl("/logout")
                 .logoutSuccessUrl("/login?logout")

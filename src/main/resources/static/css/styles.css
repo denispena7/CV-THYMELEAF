@@ -104,6 +104,31 @@ main {
 }
 
 /* ==============================
+    ERROR EN EL LOGIN
+   ============================== */
+
+.alert {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background-color: #fde8e8;
+    color: #b42318;
+}
+
+.alert-success {
+    background-color: #e6f4ea;
+    color: #237a3b;
+}
+
+.alert p {
+    margin: 0;
+}
+
+/* ==============================
    5. CAMPOS DEL FORMULARIO
    ============================== */
 

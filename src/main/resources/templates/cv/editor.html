@@ -1,11 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="es" dir="ltr">
+
 <head>
-<meta charset="UTF-8">
-<title>Editor CV</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editor CV | Altair FP</title>
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/cabecera.css}">
 </head>
+
 <body>
-	<h1>Completa tu CV aquí</h1>
-	<p th:text="${usuario.nombre}"></p>
+
+    <!-- Enlace de accesibilidad -->
+    <a class="skip-link" href="#main-content">
+        Saltar al contenido principal
+    </a>
+
+    <!-- Cabecera global -->
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main id="main-content" class="editor-main">
+    
+    	<div th:replace="~{fragments/banner :: section}"></div>
+
+        <!-- Indicador de progreso -->
+        <nav class="editor-progress"
+             aria-label="Progreso del editor de currículum">
+
+            <ol>
+                <li class="progress-step active" aria-current="step">
+                    <span class="step-number">1</span>
+                    <span>Editor</span>
+                </li>
+
+                <li class="progress-connector" aria-hidden="true">
+                    ›
+                </li>
+
+                <li class="progress-step">
+                    <span class="step-number">2</span>
+                    <span>Vista previa</span>
+                </li>
+            </ol>
+
+            <span class="progress-status">
+                Paso 1 de 2
+            </span>
+
+        </nav>
+
+
+        <!-- Aquí continuará el contenido del editor -->
+        <section class="editor-content" aria-labelledby="editor-section-title">
+            <h2 id="editor-section-title">
+                Edita tu CV
+            </h2>
+
+            <p>
+                Abre un apartado para revisar o actualizar tus datos.
+            </p>
+
+            <!-- Apartados del currículum -->
+        </section>
+
+    </main>
+	<footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

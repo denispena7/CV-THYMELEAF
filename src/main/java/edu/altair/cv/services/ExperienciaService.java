@@ -24,9 +24,9 @@ public class ExperienciaService
 	private final ExperienciaMapper mapper;
 	
 	@Transactional(readOnly = true)
-	public List<ExperienciaRespForm> obtenerExpsUsuarios(Long idAlumno)
+	public List<ExperienciaRespForm> obtenerExpsUsuarios(Long idUsuario)
 	{
-		return expRepo.findByAlumno_IdAlumno(idAlumno)
+		return expRepo.findByUsuario_Id(idUsuario)
 	               .stream()
 	               .map(mapper::toExpResponseDto)
 	               .toList();

@@ -1,0 +1,42 @@
+<header class="main-header" th:fragment="header">
+
+    <!-- Identidad del centro -->
+    <div class="brand-container">
+        <a th:href="@{/}">
+            <img th:src="@{/img/altair-logo.png}"  alt="Altair FP - Inicio">
+        </a>
+
+        <div class="brand-info">
+            <span>Altair FP</span>
+            <span>Portal del alumno</span>
+        </div>
+    </div>
+
+    <!-- Navegación principal -->
+    <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+            <li>
+                <a href="#faltas">Faltas</a>
+            </li>
+            <li>
+                <a href="#tutorias">Tutorías</a>
+            </li>
+            <li>
+                <a href="#horario">Horario</a>
+            </li>
+            <li>
+                <a href="#editorcv">Editor CV</a>
+            </li>
+
+            <!-- Acceso al perfil -->
+            <li>
+                <div class="datos-personales-nav">
+                    <a href="#perfil" aria-label="Ver perfil del usuario">
+                        <img th:src="@{/img/icono-usuario.png}" alt="">
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+    
+</header>

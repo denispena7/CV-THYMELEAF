@@ -10,5 +10,5 @@ import edu.altair.cv.models.Experiencia;
 @Repository
 public interface ExperienciaRepository extends JpaRepository<Experiencia, Long>
 {
-	List<Experiencia> findByAlumno_IdAlumno(Long idAlumno);
+	List<Experiencia> findByUsuario_Id(Long iUsuario);
 }
