@@ -22,20 +22,24 @@ a:focus-visible {
 
 
 /* CABECERA PRINCIPAL */
-
 .main-header {
+    width: 100%;
+    min-height: 70px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5eaf0;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+/* Contenido interior*/
+.header-content {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
 
-    width: 100%;
+    width: 80%;
     min-height: 70px;
+    margin: 0 auto;
     padding: 0 2rem;
-
-    background-color: #ffffff;
-    border-bottom: 1px solid #e5eaf0;
-
-    font-family: "Inter", "Segoe UI", Arial, sans-serif;
 }
 
 /* IDENTIDAD DEL CENTRO */

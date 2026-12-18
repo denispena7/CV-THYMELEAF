@@ -21,6 +21,16 @@ footer > div:first-child {
     padding-bottom: 2rem;
 }
 
+.privacy-policy {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 1rem;
+}
+
 /* Información de la marca */
 
 footer > div:first-child > div:first-child {
@@ -107,8 +117,8 @@ footer hr {
 
 /* Información legal */
 
-footer > p {
-    max-width: 1200px;
+footer .privacy-policy span {
+	max-width: 1200px;
     margin: 0 auto 0.75rem;
     color: #aebfd0;
     font-size: 0.8rem;
@@ -116,7 +126,6 @@ footer > p {
 
 footer nav {
     max-width: 1200px;
-    margin: 0 auto;
 }
 
 footer nav ul {
