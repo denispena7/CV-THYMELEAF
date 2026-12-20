@@ -1,0 +1,55 @@
+// Control de opciones vista editor cv y vista previa cv
+document.addEventListener("DOMContentLoaded", () => {
+
+    const buttons = document.querySelectorAll("[data-view]");
+    const editorView = document.getElementById("view-editor");
+    const previewView = document.getElementById("view-preview");
+    const progressStatus = document.getElementById("progress-status");
+
+	// Función que cambia el contenido visible y muestra una vista u otra
+    function changeView(view) {
+
+        const showEditor = view === "editor";
+
+        // Mostramos una vista y ocultamos la otra
+        editorView.hidden = !showEditor;
+        previewView.hidden = showEditor;
+
+        // Actualizamos el estado de los botones del indicador
+        document.querySelectorAll(".progress-step").forEach(button => {
+
+            const isActive = button.dataset.view === view;
+
+            button.classList.toggle("active", isActive);
+            button.setAttribute("aria-pressed", isActive);
+
+        });
+
+        // Actualizamos el texto del progreso
+        progressStatus.textContent = showEditor
+            ? "Paso 1 de 2"
+            : "Paso 2 de 2";
+
+        // Llevamos el foco al título de la vista seleccionada
+        const title = showEditor
+            ? document.getElementById("editor-section-title")
+            : document.getElementById("preview-title");
+
+        title?.setAttribute("tabindex", "-1");
+        title?.focus();
+
+    }
+
+    // Escuchamos los botones que cambian de vista
+    buttons.forEach(button => {
+
+        button.addEventListener("click", () => {
+            changeView(button.dataset.view);
+        });
+
+    });
+
+    // Estado inicial: editor visible
+    changeView("editor");
+
+});

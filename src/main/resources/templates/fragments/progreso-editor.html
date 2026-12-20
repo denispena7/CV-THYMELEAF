@@ -1,0 +1,44 @@
+<!-- Indicador de progreso -->
+<nav class="editor-progress"
+	 th:fragment="progreso"
+     aria-label="Secciones del editor de currículum">
+
+    <div class="progress-steps">
+
+        <!-- Opción 1: Editor -->
+        <button type="button"
+                class="progress-step active"
+                id="btn-editor"
+                data-view="editor"
+                aria-controls="view-editor"
+                aria-pressed="true">
+
+            <span class="step-number">1</span>
+            <span>Editor</span>
+
+        </button>
+
+        <span class="progress-connector" aria-hidden="true">
+            ›
+        </span>
+
+        <!-- Opción 2: Vista previa -->
+        <button type="button"
+                class="progress-step"
+                id="btn-preview"
+                data-view="preview"
+                aria-controls="view-preview"
+                aria-pressed="false">
+
+            <span class="step-number">2</span>
+            <span>Vista previa</span>
+
+        </button>
+
+    </div>
+
+    <span class="progress-status" id="progress-status">
+        Paso 1 de 2
+    </span>
+
+</nav>

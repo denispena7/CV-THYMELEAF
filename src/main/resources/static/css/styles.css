@@ -1,4 +1,3 @@
-
 @charset "UTF-8";
 
 /* VARIABLES Y CONFIGURACIÓN */
@@ -65,74 +64,7 @@ main {
     padding: 2rem;
 }
 
-.login-container {
-    width: 100%;
-    max-width: 430px;
-    padding: 2.75rem 2.5rem;
-
-    background-color: var(--color-surface);
-
-    border: 1px solid rgba(220, 229, 237, 0.9);
-    border-radius: 18px;
-
-    box-shadow: var(--shadow);
-}
-
-/* IDENTIDAD ALTAIR Y TÍTULOS  */
-
-.login-container::before {
-    content: "ALTAIR";
-    display: block;
-
-    margin-bottom: 2.5rem;
-
-    color: var(--color-primary);
-    font-size: 1.15rem;
-    font-weight: 800;
-    letter-spacing: 0.15em;
-}
-
-.login-container h1 {
-    margin: 0 0 0.65rem;
-
-    color: var(--color-text);
-    font-size: 1.8rem;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-}
-
-.login-container p {
-    margin: 0 0 2rem;
-
-    color: var(--color-text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.6;
-}
-
-/* ERROR EN EL LOGIN */
-
-.alert {
-    padding: 12px 15px;
-    margin-bottom: 20px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-}
-
-.alert-error {
-    background-color: #fde8e8;
-    color: #b42318;
-}
-
-.alert-success {
-    background-color: #e6f4ea;
-    color: #237a3b;
-}
-
-.alert p {
-    margin: 0;
-}
-
-/* CAMPOS DEL FORMULARIO */
+/* CAMPOS DE FORMULARIOS */
 
 .form-group {
     display: flex;
@@ -183,7 +115,7 @@ main {
     box-shadow: 0 0 0 4px var(--color-focus);
 }
 
-/* BOTÓN DE ACCESO */
+/* BOTONES */
 
 button {
     width: 100%;
@@ -217,124 +149,6 @@ button:hover {
 
 button:active {
     transform: translateY(0);
-}
-
-
-/* INDICADOR DE PROGRESO */
-
-.editor-progress {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    max-width: 1200px;
-    padding: 1rem 1.5rem;
-    background-color: #ffffff;
-    border: 1px solid #dce5ed;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(29, 65, 107, 0.04);
-}
-
-/* Lista de pasos */
-
-.editor-progress ol {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-/* Cada paso */
-
-.progress-step {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: #718096;
-    font-size: 0.85rem;
-    font-weight: 500;
-}
-
-/* Número del paso */
-
-.step-number {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background-color: #edf2f7;
-    color: #718096;
-    font-size: 0.8rem;
-    font-weight: 700;
-}
-
-/* Paso activo */
-
-.progress-step.active {
-    color: #1d416b;
-    font-weight: 700;
-}
-
-.progress-step.active .step-number {
-    background-color: #1d416b;
-    color: #ffffff;
-}
-
-/* Separador entre pasos */
-
-.progress-connector {
-    color: #a0aec0;
-    font-size: 1.2rem;
-}
-
-/* Estado del progreso */
-
-.progress-status {
-    color: #718096;
-    font-size: 0.8rem;
-    font-weight: 500;
-}
-
-/* Responsive */
-
-@media (max-width: 480px) {
-    .editor-progress {
-        padding: 1rem;
-        gap: 0.75rem;
-    }
-
-    .editor-progress ol {
-        gap: 0.5rem;
-    }
-
-    .progress-step {
-        gap: 0.4rem;
-        font-size: 0.75rem;
-    }
-
-    .step-number {
-        width: 26px;
-        height: 26px;
-        font-size: 0.75rem;
-    }
-
-    .progress-status {
-        font-size: 0.7rem;
-        white-space: nowrap;
-    }
-}
-
-
-/* ACCESIBILIDAD */
-
-input:focus-visible,
-button:focus-visible {
-    outline: 3px solid var(--color-secondary);
-    outline-offset: 3px;
 }
 
 /* DISEÑO RESPONSIVE */

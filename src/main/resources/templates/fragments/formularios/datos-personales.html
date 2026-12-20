@@ -1,22 +1,17 @@
 <section class="cv-section"  th:fragment="formulario">
 
-    <details open>
+    <details class="cv-section-option">
 
         <!-- Cabecera desplegable -->
         <summary class="cv-section-header">
 
             <span class="section-icon" aria-hidden="true">
-                <!-- Icono -->
-                ♙
+                <img th:src="@{/img/icono-usuario.png}" alt="Icono - Datos Personales">
             </span>
 
             <span class="section-heading">
                 <strong>Datos personales</strong>
                 <small>Nombre, contacto y perfil profesional</small>
-            </span>
-
-            <span class="section-arrow" aria-hidden="true">
-                ⌄
             </span>
 
         </summary>
@@ -31,58 +26,59 @@
 
                 <!-- Campos personales -->
                 <div class="personal-fields">
-
-                    <div class="form-group">
-                        <label for="nombre">Nombre</label>
-                        <input type="text"
-                               id="nombre"
-                               name="nombre"
-                               placeholder="Introduce tu nombre"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="apellidos">Apellidos</label>
-                        <input type="text"
-                               id="apellidos"
-                               name="apellidos"
-                               placeholder="Introduce tus apellidos"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="telefono">Teléfono</label>
-                        <input type="tel"
-                               id="telefono"
-                               name="telefono"
-                               placeholder="612 345 678">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email"
-                               id="email"
-                               name="email"
-                               placeholder="correo@ejemplo.com"
-                               required>
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="perfil">Perfil profesional</label>
-                        <input type="text"
-                               id="perfil"
-                               name="perfil"
-                               placeholder="Ej. Desarrollador de aplicaciones">
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="descripcion">Descripción</label>
-                        <textarea id="descripcion"
-                                  name="descripcion"
-                                  rows="3"
-                                  placeholder="Describe brevemente tu perfil profesional..."></textarea>
-                    </div>
-
+					<fieldset>
+	                    <div class="form-group">
+	                        <label for="nombre">Nombre</label>
+	                        <input type="text"
+	                               id="nombre"
+	                               name="nombre"
+	                               th:value="${usuario.nombre}"
+	                               disabled>
+	                    </div>
+	
+	                    <div class="form-group">
+	                        <label for="apellidos">Apellidos</label>
+	                        <input type="text"
+	                               id="apellidos"
+	                               name="apellidos"
+	                               th:value="${usuario.apellidos}"
+	                               disabled>
+	                    </div>
+	
+	                    <div class="form-group">
+	                        <label for="telefono">Teléfono</label>
+	                        <input type="tel"
+	                               id="telefono"
+	                               name="telefono"
+	                               th:value="${usuario.telefono}"
+	                               disabled>
+	                    </div>
+	
+	                    <div class="form-group">
+	                        <label for="email">Email</label>
+	                        <input type="email"
+	                               id="email"
+	                               name="email"
+	                               th:value="${usuario.email}"
+	                               disabled>
+	                    </div>
+	
+	                    <div class="form-group full-width">
+	                        <label for="perfil">Perfil profesional</label>
+	                        <input type="text"
+	                               id="perfil"
+	                               name="perfil"
+	                               placeholder="Ej. Desarrollador de aplicaciones">
+	                    </div>
+	
+	                    <div class="form-group full-width">
+	                        <label for="descripcion">Descripción</label>
+	                        <textarea id="descripcion"
+	                                  name="descripcion"
+	                                  rows="3"
+	                                  placeholder="Describe brevemente tu perfil profesional..."></textarea>
+	                    </div>
+					</fieldset>
                 </div>
 
                 <!-- Fotografía -->
@@ -104,18 +100,16 @@
                            accept="image/jpeg,image/png">
 
                     <small>JPG o PNG</small>
-
                 </div>
 
             </div>
 
             <!-- Acciones -->
-            <div class="form-actions">
-                <button type="submit">
-                    Guardar datos personales
-                </button>
-            </div>
-
+<!--             <div class="form-actions"> -->
+<!--                 <button type="submit"> -->
+<!--                     Guardar datos personales -->
+<!--                 </button> -->
+<!--             </div> -->
         </form>
 
     </details>

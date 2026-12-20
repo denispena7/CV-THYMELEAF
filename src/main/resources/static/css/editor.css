@@ -1,0 +1,226 @@
+/* DISTRIBUCIÓN DEL EDITOR */
+.editor-views,
+.editor-view {
+    width: 100%;
+}
+
+.editor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: 30px;
+    width: 100%;
+}
+
+.editor-content {
+    min-width: 0;
+}
+
+.editor-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* Distribución de los pasos */
+
+.progress-steps {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Botones */
+
+.progress-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #526174;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Número */
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #f0f3f6;
+    color: #526174;
+}
+
+/* Selección */
+
+.progress-step.active {
+    background-color: #eaf3fa;
+    color: #1d416b;
+}
+
+.progress-step.active .step-number {
+    background-color: #1d416b;
+    color: #ffffff;
+}
+
+/* Interacción */
+
+.progress-step:hover:not(.active) {
+    background-color: #f5f8fb;
+}
+
+.progress-step:focus-visible {
+    outline: 2px solid #2e83bd;
+    outline-offset: 3px;
+}
+
+/* Separador */
+
+.progress-connector {
+    color: #718096;
+    font-size: 20px;
+}
+
+/* Ocultar correctamente la vista inactiva */
+
+.editor-view[hidden] {
+    display: none !important;
+}
+
+
+
+/* RESUMEN DEL CV */
+
+.cv-summary {
+    position: sticky;
+    top: 24px;
+    width: 100%;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #dce5ed;
+    border-radius: 16px;
+    margin-top: 2rem;
+}
+
+/* Título */
+
+.summary-title {
+    margin: 0 0 20px;
+    color: #1d416b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Perfil */
+
+.summary-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #eaf3fa;
+    color: #1d416b;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.profile-info strong {
+    color: #263445;
+    font-size: 0.95rem;
+}
+
+.profile-info span {
+    color: #718096;
+    font-size: 0.8rem;
+}
+
+/* Separador */
+
+.cv-summary hr {
+    margin: 18px 0;
+    border: 0;
+    border-top: 1px solid #dce5ed;
+}
+
+/* Recuento */
+
+.summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.summary-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #526174;
+    font-size: 0.85rem;
+}
+
+.summary-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    background-color: #eaf3fa;
+    color: #1d416b;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 950px) {
+    .editor-layout {
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 750px) {
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cv-summary {
+        position: static;
+        grid-row: 1;
+    }
+}

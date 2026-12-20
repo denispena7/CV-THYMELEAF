@@ -8,9 +8,12 @@
     <title>Editor CV | Altair FP</title>
 
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/editor.css}">
     <link rel="stylesheet" th:href="@{/css/header.css}">
     <link rel="stylesheet" th:href="@{/css/banner.css}">
+    <link rel="stylesheet" th:href="@{/css/progreso-editor.css}">
     <link rel="stylesheet" th:href="@{/css/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/forms.css}">
 </head>
 
 <body>
@@ -25,74 +28,108 @@
 
     <main id="main-content" class="editor-main">
     
-		<div th:replace="~{fragments/banner :: section}"></div>
-
-        <!-- Indicador de progreso -->
-        <nav class="editor-progress"
-             aria-label="Progreso del editor de currículum">
-
-            <ol>
-                <li class="progress-step active" aria-current="step">
-                    <span class="step-number">1</span>
-                    <span>Editor</span>
-                </li>
-
-                <li class="progress-connector" aria-hidden="true">
-                    ›
-                </li>
-
-                <li class="progress-step">
-                    <span class="step-number">2</span>
-                    <span>Vista previa</span>
-                </li>
-            </ol>
-
-            <span class="progress-status">
-                Paso 1 de 2
-            </span>
-
-        </nav>
-
-
-        <!-- Aquí continuará el contenido del editor -->
-        <section class="editor-content" aria-labelledby="editor-section-title">
-            <h2 id="editor-section-title">
-                Edita tu CV
-            </h2>
-
-            <p>
-                Abre un apartado para revisar o actualizar tus datos.
-            </p>
-
-            <!-- Apartados del currículum -->
-            <div class="editor-sections">
-
-                <!-- Datos personales -->
-                <div th:replace="~{fragments/formularios/datos-personales :: formulario}">
-                </div>
-                
-                <div th:replace="~{fragments/formularios/datos-personales :: formulario}">
-                </div>
-                
-                <div th:replace="~{fragments/formularios/datos-personales :: formulario}">
-                </div>
-
-<!--                 Formación -->
-<!--                 <div th:replace="~{fragments/formularios/formacion :: formulario}"> -->
-<!--                 </div> -->
-
-<!--                 Experiencia -->
-<!--                 <div th:replace="~{fragments/formularios/experiencia :: formulario}"> -->
-<!--                 </div> -->
-
-<!--                 Aptitudes -->
-<!--                 <div th:replace="~{fragments/formularios/aptitudes :: formulario}"> -->
-<!--                 </div> -->
-
-            </div>
-        </section>
+    		<!-- Banner -->
+		<div th:if="${pasoActual == 'editor'}"
+         	th:replace="~{fragments/banner :: section}">
+    		</div>
+    		
+    		<!-- Indicador de progreso -->
+	    <div th:replace="~{fragments/progreso-editor :: progreso}"></div>
+	    
+			<!-- Contenedor de las vistas -->
+		<div class="editor-views">
+		
+		    <!-- Vista 1: Editor -->
+		
+		    <div id="view-editor" class="editor-view">
+		
+		        <div class="editor-layout">
+		
+		            <section class="editor-content"
+		                     aria-labelledby="editor-section-title">
+		
+		                <h2 id="editor-section-title">Edita tu CV</h2>
+		
+		                <p>
+		                    Abre un apartado para revisar o actualizar tus datos.
+		                </p>
+		
+		                <div class="editor-sections">
+		
+		                    <div th:replace="~{fragments/formularios/datos-personales :: formulario}"></div>
+		
+		                    <div th:replace="~{fragments/formularios/experiencia :: formulario}"></div>
+		
+		                    <div th:replace="~{fragments/formularios/formacion :: formulario}"></div>
+		
+		                    <div th:replace="~{fragments/formularios/aptitudes :: formulario}"></div>
+		
+		                </div>
+		
+		            </section>
+		
+		            <!-- Resumen lateral -->
+		            <aside th:replace="~{fragments/resumen-cv :: resumen}">
+		            </aside>
+		
+		        </div>
+		
+		    </div>
+		
+		    <!-- Vista 2: Vista previa CV -->
+		
+		    <div id="view-preview"
+		         class="editor-view"
+		         hidden>
+		
+		        <div class="preview-layout">
+		
+		            <section class="cv-preview"
+		                     aria-labelledby="preview-title">
+		
+		                <h2 id="preview-title">Revisa tu CV</h2>
+		
+		                <p>
+		                    Comprueba cómo quedará el documento antes de generar el PDF.
+		                </p>
+		
+		                <!-- Documento del currículum -->
+		                <div th:replace="~{fragments/vista-previa-cv :: documento}">
+		                </div>
+		
+		            </section>
+		
+		            <!-- Acciones del documento -->
+		            <aside class="preview-actions">
+		
+		                <h2>Tu CV en PDF</h2>
+		
+		                <p>
+		                    Genera el currículum cuando esté listo para compartir con empresas.
+		                </p>
+		
+		                <form th:action="@{/cv/generar-pdf}" method="post">
+		                    <button type="submit">
+		                        Generar CV
+		                    </button>
+		                </form>
+		
+		                <button type="button"
+		                        class="btn-back-editor"
+		                        data-view="editor">
+		                    Volver al editor
+		                </button>
+		
+		            </aside>
+		
+		        </div>
+		
+		    </div>
+		
+		</div>
 
     </main>
 	<footer th:replace="~{fragments/footer :: footer}"></footer>
+	<script th:src="@{/js/editor.js}" defer></script>
 </body>
 </html>

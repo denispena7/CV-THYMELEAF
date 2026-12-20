@@ -1,0 +1,123 @@
+<section class="cv-section"  th:fragment="formulario">
+
+    <details open>
+
+        <!-- Cabecera desplegable -->
+        <summary class="cv-section-header">
+
+            <span class="section-icon" aria-hidden="true">
+                <!-- Icono -->
+                ♙
+            </span>
+
+            <span class="section-heading">
+                <strong>Datos personales</strong>
+                <small>Nombre, contacto y perfil profesional</small>
+            </span>
+
+            <span class="section-arrow" aria-hidden="true">
+                ⌄
+            </span>
+
+        </summary>
+
+        <!-- Formulario -->
+        <form th:action="@{/cv/datos-personales}"
+              method="post"
+              enctype="multipart/form-data"
+              class="cv-form">
+
+            <div class="personal-data-layout">
+
+                <!-- Campos personales -->
+                <div class="personal-fields">
+
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text"
+                               id="nombre"
+                               name="nombre"
+                               placeholder="Introduce tu nombre"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="apellidos">Apellidos</label>
+                        <input type="text"
+                               id="apellidos"
+                               name="apellidos"
+                               placeholder="Introduce tus apellidos"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel"
+                               id="telefono"
+                               name="telefono"
+                               placeholder="612 345 678">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="correo@ejemplo.com"
+                               required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="perfil">Perfil profesional</label>
+                        <input type="text"
+                               id="perfil"
+                               name="perfil"
+                               placeholder="Ej. Desarrollador de aplicaciones">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="descripcion">Descripción</label>
+                        <textarea id="descripcion"
+                                  name="descripcion"
+                                  rows="3"
+                                  placeholder="Describe brevemente tu perfil profesional..."></textarea>
+                    </div>
+
+                </div>
+
+                <!-- Fotografía -->
+                <div class="profile-photo">
+
+                    <label for="foto">Foto de perfil</label>
+
+                    <div class="photo-preview" aria-hidden="true">
+                        <span>📷</span>
+                    </div>
+
+                    <label for="foto" class="photo-upload">
+                        Elegir foto
+                    </label>
+
+                    <input type="file"
+                           id="foto"
+                           name="foto"
+                           accept="image/jpeg,image/png">
+
+                    <small>JPG o PNG</small>
+
+                </div>
+
+            </div>
+
+            <!-- Acciones -->
+            <div class="form-actions">
+                <button type="submit">
+                    Guardar datos personales
+                </button>
+            </div>
+
+        </form>
+
+    </details>
+
+</section>

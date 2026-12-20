@@ -1,0 +1,76 @@
+/* CAJA CONTENEDORA DEL FORMULARIO DE LOGIN */
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    padding: 2.75rem 2.5rem;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid rgba(220, 229, 237, 0.9);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+}
+
+/* IDENTIDAD ALTAIR Y TÍTULOS  */
+
+.login-container::before {
+    content: "ALTAIR";
+    display: block;
+
+    margin-bottom: 2.5rem;
+
+    color: var(--color-primary);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+}
+
+.login-container h1 {
+    margin: 0 0 0.65rem;
+
+    color: var(--color-text);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.login-container p {
+    margin: 0 0 2rem;
+
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ERROR EN EL LOGIN */
+
+.alert {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background-color: #fde8e8;
+    color: #b42318;
+}
+
+.alert-success {
+    background-color: #e6f4ea;
+    color: #237a3b;
+}
+
+.alert p {
+    margin: 0;
+}
+
+/* ESPACIO ENTRE CAMPOS DEL LOGIN */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    margin-bottom: 1.4rem;
+}

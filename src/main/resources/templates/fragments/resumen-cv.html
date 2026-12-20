@@ -1,0 +1,61 @@
+<aside class="cv-summary"
+       th:fragment="resumen"
+       aria-labelledby="summary-title">
+
+    <h2 id="summary-title" class="summary-title">
+        Tu CV de un vistazo
+    </h2>
+
+    <!-- Identidad del usuario -->
+    <div class="summary-profile">
+
+        <div class="profile-avatar" aria-hidden="true">
+            <span th:text="${usuario.nombre.substring(0,1) + usuario.apellidos.substring(0,1)}">
+                JM
+            </span>
+        </div>
+
+        <div class="profile-info">
+            <strong th:text="${usuario.nombre + ' ' + usuario.apellidos}">
+                Nombre Apellidos
+            </strong>
+
+<!--             <span th:text="${usuario.perfil}"> -->
+<!--                 Perfil profesional -->
+<!--             </span> -->
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- Recuento de apartados -->
+    <ul class="summary-list">
+
+        <li>
+            <span>Experiencia laboral</span>
+            <span class="summary-count">
+<!--                   th:text="${experiencias != null ? #lists.size(experiencias) : 0}"> -->
+                0
+            </span>
+        </li>
+
+        <li>
+            <span>Educación</span>
+            <span class="summary-count">
+<!--                   th:text="${formaciones != null ? #lists.size(formaciones) : 0}"> -->
+                0
+            </span>
+        </li>
+
+        <li>
+            <span>Aptitudes</span>
+            <span class="summary-count">
+<!--                   th:text="${aptitudes != null ? #lists.size(aptitudes) : 0}"> -->
+                0
+            </span>
+        </li>
+
+    </ul>
+
+</aside>

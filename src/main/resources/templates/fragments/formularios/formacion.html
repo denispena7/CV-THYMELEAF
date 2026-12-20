@@ -1,10 +1,21 @@
-<section th:fragment="formulario">
-    <details>
-        <summary>
+<section class="cv-section" th:fragment="formulario">
+    <details class="cv-section-option">
+        <summary class="cv-section-header">
             <!-- Cabecera del apartado -->
+            <span class="section-icon" aria-hidden="true">
+                <img th:src="@{/img/icono-educacion.png}" alt="Icono - Formación">
+            </span>
+
+            <span class="section-heading">
+                <strong>Educación</strong>
+                <small>Estudios y formación académica</small>
+            </span>
         </summary>
 
-        <form>
+        <form th:action="@{/cv/educación}"
+              method="post"
+              enctype="multipart/form-data"
+              class="cv-form">
             <!-- Campos específicos -->
         </form>
     </details>
