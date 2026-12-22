@@ -1,9 +1,12 @@
 <section class="cv-section" th:fragment="formulario">
+    
     <details class="cv-section-option">
+        
+        <!-- Cabecera desplegable -->
         <summary class="cv-section-header">
-            <!-- Cabecera del apartado -->
+            
             <span class="section-icon" aria-hidden="true">
-                <img th:src="@{/img/icono-experiencia.png}" alt="Icono - Aptitudes">
+                <img th:src="@{/img/icono-aptitudes.png}" alt="Icono - Aptitudes">
             </span>
 
             <span class="section-heading">
@@ -16,7 +19,61 @@
               method="post"
               enctype="multipart/form-data"
               class="cv-form">
-            <!-- Campos específicos -->
+              
+             <div class="form-layout">
+              	 <!-- Campos personales -->
+                <div class="form-fields">
+					<fieldset>
+	                    <div class="form-group">
+	                        <label for="aptitud">Aptitud</label>
+	                        <input type="text"
+	                               id="aptitud"
+	                               name="aptitud"
+	                               placeholder="Ej. Java, Angular, MySQL"
+	                               required>
+	                    </div>
+	                    
+	                    <fieldset class="additional-info">
+
+						    <legend>Información adicional</legend>
+						
+						    <div class="switch-group">
+						
+						        <!-- Carnet de conducir -->
+						        <div class="switch-option">
+						            <input type="checkbox"
+						                   id="carnet"
+						                   name="carnetConducir"
+						                   value="true"
+						                   role="switch">
+						
+						            <label for="carnet">Carnet de conducir</label>
+						        </div>
+						
+						        <!-- Vehículo propio -->
+						        <div class="switch-option">
+						            <input type="checkbox"
+						                   id="vehiculo"
+						                   name="vehiculoPropio"
+						                   value="true"
+						                   role="switch">
+						
+						            <label for="vehiculo">Vehículo propio</label>
+						        </div>
+						
+						    </div>
+						
+						</fieldset>
+						
+	                 </fieldset>
+                </div>
+              </div>
+          	  <!-- Acciones -->
+             <div class="form-actions"> 
+                 <button type="submit">
+                    + Añadir Aptitud
+                </button> 
+             </div>   
         </form>
     </details>
 </section>

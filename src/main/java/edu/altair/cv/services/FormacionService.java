@@ -24,7 +24,7 @@ public class FormacionService
 	private final FormacionMapper mapper;
 	
 	@Transactional(readOnly = true)
-	public List<FormacionRespForm> obtenerExpsUsuarios(Long idUsuario)
+	public List<FormacionRespForm> obtenerFormsUsuarios(Long idUsuario)
 	{
 		return formRepo.findByUsuario_Id(idUsuario)
 	               .stream()

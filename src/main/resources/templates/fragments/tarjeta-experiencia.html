@@ -1,0 +1,51 @@
+<div class="experience-card"
+     th:fragment="tarjeta(exp)">
+
+    <div class="experience-info">
+
+        <div class="experience-initials"
+             aria-hidden="true">
+            <span>
+                EXP
+            </span>
+        </div>
+
+        <div class="experience-details">
+
+            <strong th:text="${exp.puesto}">
+                Puesto de trabajo
+            </strong>
+
+            <span>
+                <span th:text="${exp.empresa}">Empresa</span>
+                ·
+                <span th:text="${exp.fechaInicio}">Fecha inicio</span>
+                —
+                <span th:if="${exp.esActual}">Actualidad</span>
+                <span th:unless="${exp.esActual}"
+                      th:text="${exp.fechaFin}">
+                    Fecha fin
+                </span>
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="experience-actions">
+
+        <button type="button"
+                aria-label="Editar experiencia">
+            <!-- Icono de editar -->
+            
+        </button>
+
+        <button type="button"
+                aria-label="Eliminar experiencia">
+            <!-- Icono de eliminar -->
+            
+        </button>
+
+    </div>
+
+</div>

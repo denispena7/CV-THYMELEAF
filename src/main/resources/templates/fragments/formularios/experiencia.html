@@ -1,7 +1,9 @@
 <section class="cv-section" th:fragment="formulario">
+
     <details class="cv-section-option">
+
+        <!-- Cabecera desplegable -->
         <summary class="cv-section-header">
-            <!-- Cabecera del apartado -->
             <span class="section-icon" aria-hidden="true">
                 <img th:src="@{/img/icono-experiencia.png}" alt="Icono - Experiencia">
             </span>
@@ -10,13 +12,195 @@
                 <strong>Experiencia Laboral</strong>
                 <small>Puestos de empleo y prácticas profesionales</small>
             </span>
+            
         </summary>
 
-        <form th:action="@{/cv/experiencia}"
+        <!-- CASO 1: No existen experiencias -->
+        <div th:if="${#lists.isEmpty(experiencias)}">
+
+             <form th:action="@{/cv/experiencia}"
               method="post"
               enctype="multipart/form-data"
               class="cv-form">
-            <!-- Campos específicos -->
-        </form>
+              
+              <div class="form-layout">
+              	 <!-- Campos personales -->
+                <div class="form-fields">
+					<fieldset>
+	                    <div class="form-group">
+	                        <label for="puesto">Puesto</label>
+	                        <input type="text"
+	                               id="puesto"
+	                               name="puesto"
+	                               placeholder="Ej. Docente"
+	                               required>
+	                    </div>
+	
+	                    <div class="form-group">
+	                        <label for="empresa">Empresa</label>
+	                        <input type="text"
+	                               id="empresa"
+	                               name="empresa"
+	                               placeholder="Ej. Centro Educativo Altair"
+	                               required>
+	                    </div>
+	
+	                    <div class="form-group full-width">
+	                        <label for="ciudad">Ciudad</label>
+	                        <input type="text"
+	                               id="ciudad"
+	                               name="ciudad"
+	                               placeholder="Ej. Sevilla"
+	                               required>
+	                    </div>
+	
+	                    <div class="form-group">
+	                        <label for="fecha-inicio">Fecha de Inicio</label>
+	                        <input type="month"
+	                               id="fecha-inicio"
+	                               name="fecha-inicio"
+	                               placeholder="Ej. 09-2024"
+	                               required>
+	                    </div>
+	
+	                    <div class="form-group">
+	                        <label for="fecha-fin">Fecha de fin</label>
+	                        <input type="month"
+	                               id="fecha-fin"
+	                               name="fecha-fin"
+	                               placeholder="Ej. 10-2026">
+	                    </div>
+	
+	                    <div class="form-group-check">
+	                        <input type="checkbox"
+	                               id="es-actual"
+	                               name="es-actual">
+	                        <label for="es-actual">Es mi trabajo actual</label>
+	                    </div>
+					</fieldset>
+	                </div>
+	              </div>
+	          	  <!-- Acciones -->
+	             <div class="form-actions"> 
+	                 <button type="submit">
+	                    + Añadir experiencia
+	                </button> 
+	             </div>
+	        </form>
+
+
+        </div>
+
+        <!-- CASO 2: Existen experiencias -->
+		<div th:unless="${#lists.isEmpty(experiencias)}">
+		
+		    <div class="experience-list">
+		
+		        <!-- Recorremos las experiencias -->
+		        <div th:each="exp : ${experiencias}">
+		
+		            <!-- Insertamos la tarjeta correspondiente -->
+		            <div th:replace="~{fragments/tarjeta-experiencia :: tarjeta(${exp})}">
+		            </div>
+		
+		        </div>
+		
+		    </div>
+		
+		</div>
+		
+		<!-- Contenedor para añadir experiencias -->
+		<div class="experience-manager">
+		
+		    <!-- Botón para mostrar el formulario -->
+		    <button type="button"
+		            class="btn-add-experience"
+		            id="btn-add-experience"
+		            th:if="${!#lists.isEmpty(experiencias)}">
+		
+		        + Añadir experiencia
+		
+		    </button>
+		
+		    <!-- Formulario -->
+		    <div id="experience-form-container"
+		         class="experience-form-container"
+		         th:classappend="${!#lists.isEmpty(experiencias)} ? ' is-hidden' : ''">
+		
+		        <!-- Aquí colocas el formulario que ya tienes -->
+				             <form th:action="@{/cv/experiencia}"
+              method="post"
+              enctype="multipart/form-data"
+              class="cv-form">
+              
+              <div class="form-layout">
+              	 <!-- Campos personales -->
+                <div class="form-fields">
+					<fieldset>
+	                    <div class="form-group">
+	                        <label for="puesto">Puesto</label>
+	                        <input type="text"
+	                               id="puesto"
+	                               name="puesto"
+	                               placeholder="Ej. Docente"
+	                               required>
+	                    </div>
+	
+	                    <div class="form-group">
+	                        <label for="empresa">Empresa</label>
+	                        <input type="text"
+	                               id="empresa"
+	                               name="empresa"
+	                               placeholder="Ej. Centro Educativo Altair"
+	                               required>
+	                    </div>
+	
+	                    <div class="form-group full-width">
+	                        <label for="ciudad">Ciudad</label>
+	                        <input type="text"
+	                               id="ciudad"
+	                               name="ciudad"
+	                               placeholder="Ej. Sevilla"
+	                               required>
+	                    </div>
+	
+	                    <div class="form-group">
+	                        <label for="fecha-inicio">Fecha de Inicio</label>
+	                        <input type="month"
+	                               id="fecha-inicio"
+	                               name="fecha-inicio"
+	                               placeholder="Ej. 09-2024"
+	                               required>
+	                    </div>
+	
+	                    <div class="form-group">
+	                        <label for="fecha-fin">Fecha de fin</label>
+	                        <input type="month"
+	                               id="fecha-fin"
+	                               name="fecha-fin"
+	                               placeholder="Ej. 10-2026">
+	                    </div>
+	
+	                    <div class="form-group-check">
+	                        <input type="checkbox"
+	                               id="es-actual"
+	                               name="es-actual">
+	                        <label for="es-actual">Es mi trabajo actual</label>
+	                    </div>
+					</fieldset>
+	                </div>
+	              </div>
+	          	  <!-- Acciones -->
+	             <div class="form-actions"> 
+	                 <button type="submit">
+	                    + Añadir experiencia
+	                </button> 
+	             </div>
+	        </form>
+		    </div>
+		
+		</div>
+
     </details>
+
 </section>

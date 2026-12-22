@@ -3,7 +3,7 @@
        aria-labelledby="summary-title">
 
     <h2 id="summary-title" class="summary-title">
-        Tu CV de un vistazo
+        Resumen CV
     </h2>
 
     <!-- Identidad del usuario -->
@@ -34,28 +34,34 @@
 
         <li>
             <span>Experiencia laboral</span>
-            <span class="summary-count">
-<!--                   th:text="${experiencias != null ? #lists.size(experiencias) : 0}"> -->
+            <span class="summary-count"
+                  th:text="${experiencias != null ? #lists.size(experiencias) : 0}">
                 0
             </span>
         </li>
 
         <li>
             <span>Educación</span>
-            <span class="summary-count">
-<!--                   th:text="${formaciones != null ? #lists.size(formaciones) : 0}"> -->
+            <span class="summary-count"
+                  th:text="${formaciones != null ? #lists.size(formaciones) : 0}">
                 0
             </span>
         </li>
 
         <li>
             <span>Aptitudes</span>
-            <span class="summary-count">
-<!--                   th:text="${aptitudes != null ? #lists.size(aptitudes) : 0}"> -->
+            <span class="summary-count"
+                  th:text="${aptitudes != null ? #lists.size(aptitudes) : 0}">
                 0
             </span>
         </li>
 
     </ul>
+    
+ 	<button type="button"
+                  class="btn-save-editor"
+                  data-view="preview">
+                  Ir a vista previa >
+    </button>
 
 </aside>

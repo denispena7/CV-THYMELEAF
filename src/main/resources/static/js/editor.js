@@ -53,3 +53,25 @@ document.addEventListener("DOMContentLoaded", () => {
     changeView("editor");
 
 });
+
+
+const addExperienceButton = document.getElementById("btn-add-experience");
+const experienceFormContainer = document.getElementById("experience-form-container");
+
+if (addExperienceButton && experienceFormContainer) {
+
+    addExperienceButton.addEventListener("click", () => {
+
+        experienceFormContainer.classList.toggle("is-hidden");
+
+        const isHidden = experienceFormContainer.classList.contains("is-hidden");
+
+        addExperienceButton.textContent = isHidden
+            ? "+ Añadir experiencia"
+            : "Cancelar";
+
+        if (!isHidden) {
+            experienceFormContainer.querySelector("input")?.focus();
+        }
+    });
+}

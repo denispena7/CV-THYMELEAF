@@ -1,5 +1,7 @@
 package edu.altair.cv.services;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -7,6 +9,9 @@ import edu.altair.cv.dtos.CvForm;
 import edu.altair.cv.dtos.requests.AptitudForm;
 import edu.altair.cv.dtos.requests.ExperienciaForm;
 import edu.altair.cv.dtos.requests.FormacionForm;
+import edu.altair.cv.dtos.responses.AptitudRespForm;
+import edu.altair.cv.dtos.responses.ExperienciaRespForm;
+import edu.altair.cv.dtos.responses.FormacionRespForm;
 import edu.altair.cv.models.Usuario;
 import lombok.RequiredArgsConstructor;
 
@@ -18,6 +23,25 @@ public class CvService
 	private final ExperienciaService experienciaService;
 	private final FormacionService formacionService;
 	private final AptitudService aptitudService;
+	
+    // Recuperar experiencias del usuario
+    @Transactional(readOnly = true)
+    public List<ExperienciaRespForm> obtenerExperiencias(Long usuarioId) {
+
+        return experienciaService.obtenerExpsUsuarios(usuarioId);
+    }
+    
+    @Transactional(readOnly = true)
+    public List<FormacionRespForm> obtenerFormaciones(Long usuarioId) {
+
+        return formacionService.obtenerFormsUsuarios(usuarioId);
+    }
+
+    @Transactional(readOnly = true)
+    public List<AptitudRespForm> obtenerAptitudes(Long usuarioId) {
+
+        return aptitudService.obtenerAptsUsuarios(usuarioId);
+    }
 	
 	@Transactional
 	public void guardarCV(Long usuarioId, CvForm cvForm)

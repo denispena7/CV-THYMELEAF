@@ -110,7 +110,7 @@
     border-top: 1px solid #dfe5ec;
 }
 
-.personal-data-layout {
+.form-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 150px;
     gap: 32px;
@@ -119,7 +119,7 @@
 
 /* Campos personales */
 
-.personal-fields fieldset {
+.form-fields fieldset {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
@@ -236,6 +236,110 @@
     font-size: 0.75rem;
 }
 
+/* INFORMACIÓN ADICIONAL APTITUDES */
+
+
+.additional-info {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    border: none;
+    border-top: 1px solid #dfe5ec;
+    border-radius: 0;
+    margin: 0;
+}
+
+.additional-info legend {
+    padding: 0;
+    color: #263445;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Distribución de los interruptores */
+
+.switch-group {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.switch-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+/* Interruptor */
+
+.switch-option input[type="checkbox"] {
+    appearance: none;
+    position: relative;
+    width: 44px;
+    height: 25px;
+    flex-shrink: 0;
+    margin: 0;
+    border: none;
+    border-radius: 20px;
+    background-color: #cbd5df;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Círculo interior */
+
+.switch-option input[type="checkbox"]::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transition: transform 0.2s ease;
+}
+
+/* Estado activado */
+
+.switch-option input[type="checkbox"]:checked {
+    background-color: #21669e;
+}
+
+.switch-option input[type="checkbox"]:checked::before {
+    transform: translateX(19px);
+}
+
+/* Etiquetas */
+
+.switch-option label {
+    color: #263445;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Accesibilidad: foco de teclado */
+
+.switch-option input[type="checkbox"]:focus-visible {
+    outline: 3px solid rgba(46, 131, 189, 0.35);
+    outline-offset: 3px;
+}
+
+/* Estado deshabilitado */
+
+.switch-option input[type="checkbox"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 /* ACCIONES DEL FORMULARIO */
 
 .form-actions {
@@ -265,6 +369,126 @@
     outline: 3px solid rgba(46, 131, 189, 0.4);
     outline-offset: 3px;
 }
+
+/* LISTA DE EXPERIENCIAS */
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+}
+
+/* TARJETA DE EXPERIENCIA */
+
+.experience-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid #dfe5ec;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+/* INFORMACIÓN */
+
+.experience-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.experience-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: #eaf3fa;
+    color: #1d416b;
+    font-weight: 700;
+}
+
+.experience-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.experience-details strong {
+    color: #263445;
+    font-size: 0.95rem;
+}
+
+.experience-details span {
+    color: #718096;
+    font-size: 0.85rem;
+}
+
+/* ACCIONES */
+
+.experience-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.experience-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #dfe5ec;
+    border-radius: 9px;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.experience-actions button:hover {
+    background-color: #f5f8fb;
+}
+
+.experience-actions button:focus-visible {
+    outline: 2px solid #2e83bd;
+    outline-offset: 3px;
+}
+
+/* diseño de prueba */
+.experience-manager {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 20px 20px;
+}
+.experience-manager {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 0 20px 20px;
+}
+
+.btn-add-experience {
+    width: fit-content;
+    align-self: flex-end;
+    margin-bottom: 1rem;
+}
+
+.experience-form-container {
+    width: 100%;
+}
+
+.experience-form-container.is-hidden {
+    display: none;
+}
+
+/* aqui termina el diseño de prueba */
 
 /* DISEÑO RESPONSIVE */
 
