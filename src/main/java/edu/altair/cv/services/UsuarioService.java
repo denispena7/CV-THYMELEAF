@@ -11,6 +11,12 @@ import edu.altair.cv.models.Usuario;
 import edu.altair.cv.repositories.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Servicio encargado de gestionar los datos de los usuarios
+ *
+ * @author csi26-denis
+ * @version 2026
+ */
 @Service
 @RequiredArgsConstructor
 public class UsuarioService
@@ -18,6 +24,13 @@ public class UsuarioService
 	private final UsuarioRepository userRepo;
 	private final UsuarioMapper mapper;
 	
+	/**
+	 * Metodo para buscar un usuario mediante su identificador
+	 *
+	 * @param id identificador del usuario
+	 * @return usuario encontrado
+	 * @throws EntityNotFoundException si no existe el usuario
+	 */
 	@Transactional(readOnly = true)
     public Usuario buscarPorId(Long id) {
 
@@ -27,6 +40,13 @@ public class UsuarioService
                 );
     }
 	
+	/**
+	 * Metodo para buscar un usuario mediante su correo electronico
+	 *
+	 * @param email correo electronico del usuario
+	 * @return usuario encontrado
+	 * @throws EntityNotFoundException si no existe el usuario
+	 */
 	@Transactional(readOnly = true)
     public Usuario buscarPorEmail(String email) {
 
@@ -36,6 +56,12 @@ public class UsuarioService
                 );
     }
 	
+	/**
+	 * Metodo para obtener los datos de un usuario en formato DTO
+	 *
+	 * @param usuarioId identificador del usuario
+	 * @return datos del usuario en formato DTO
+	 */
 	@Transactional(readOnly = true)
 	public UsuarioRespForm obtenerAlumno(Long usuarioId)
 	{
@@ -46,6 +72,13 @@ public class UsuarioService
 	       return mapper.toUsuarioResponseDto(usuario);
 	}
 	
+    /**
+     * Metodo para actualizar los datos personales de un usuario
+     *
+     * @param usuarioId identificador del usuario
+     * @param dto formulario con los nuevos datos personales
+     * @return datos actualizados en formato DTO
+     */
     @Transactional
     public UsuarioRespForm actualizar(Long usuarioId, UsuarioForm dto) 
     {

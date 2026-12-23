@@ -10,9 +10,20 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import edu.altair.cv.security.CustomUserDetailsService;
 
+/**
+ * Configuracion de seguridad de la aplicacion
+ *
+ * @author csi26-denis
+ * @version 2026
+ */
 @Configuration
 public class SecurityConfig 
 {
+    /**
+     * Metodo para configurar el codificador de contraseñas
+     *
+     * @return codificador BCrypt para las contraseñas
+     */
     // Codificador de contraseñas
     @Bean
     public PasswordEncoder passwordEncoder() 
@@ -20,6 +31,13 @@ public class SecurityConfig
         return new BCryptPasswordEncoder();
     }
 
+    /**
+     * Metodo para configurar el proveedor de autenticacion
+     *
+     * @param userDetailsService servicio para cargar los datos del usuario
+     * @param passwordEncoder codificador utilizado para comprobar la contraseña
+     * @return proveedor de autenticacion configurado
+     */
     // Proveedor de autenticación
     @Bean
     public DaoAuthenticationProvider authenticationProvider(
@@ -35,6 +53,14 @@ public class SecurityConfig
         return provider;
     }
 
+    /**
+     * Metodo para configurar las reglas de seguridad web
+     *
+     * @param http configuracion de seguridad HTTP
+     * @param authenticationProvider proveedor de autenticacion de la aplicacion
+     * @return cadena de filtros de seguridad configurada
+     * @throws Exception si ocurre un error durante la configuracion
+     */
     // Configuración de seguridad web
     @Bean
     public SecurityFilterChain securityFilterChain(

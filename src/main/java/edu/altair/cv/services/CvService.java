@@ -15,6 +15,12 @@ import edu.altair.cv.dtos.responses.FormacionRespForm;
 import edu.altair.cv.models.Usuario;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Servicio encargado de coordinar la gestion del currículum
+ *
+ * @author csi26-denis
+ * @version 2026
+ */
 @Service
 @RequiredArgsConstructor
 public class CvService
@@ -24,6 +30,12 @@ public class CvService
 	private final FormacionService formacionService;
 	private final AptitudService aptitudService;
 	
+    /**
+     * Metodo para obtener las experiencias de un usuario
+     *
+     * @param usuarioId identificador del usuario
+     * @return lista de experiencias en formato DTO
+     */
     // Recuperar experiencias del usuario
     @Transactional(readOnly = true)
     public List<ExperienciaRespForm> obtenerExperiencias(Long usuarioId) {
@@ -31,18 +43,36 @@ public class CvService
         return experienciaService.obtenerExpsUsuarios(usuarioId);
     }
     
+    /**
+     * Metodo para obtener las formaciones de un usuario
+     *
+     * @param usuarioId identificador del usuario
+     * @return lista de formaciones en formato DTO
+     */
     @Transactional(readOnly = true)
     public List<FormacionRespForm> obtenerFormaciones(Long usuarioId) {
 
         return formacionService.obtenerFormsUsuarios(usuarioId);
     }
 
+    /**
+     * Metodo para obtener las aptitudes de un usuario
+     *
+     * @param usuarioId identificador del usuario
+     * @return lista de aptitudes en formato DTO
+     */
     @Transactional(readOnly = true)
     public List<AptitudRespForm> obtenerAptitudes(Long usuarioId) {
 
         return aptitudService.obtenerAptsUsuarios(usuarioId);
     }
 	
+	/**
+	 * Metodo para guardar los datos agrupados de un currículum
+	 *
+	 * @param usuarioId identificador del usuario propietario
+	 * @param cvForm formulario con los datos del currículum
+	 */
 	@Transactional
 	public void guardarCV(Long usuarioId, CvForm cvForm)
 	{

@@ -15,6 +15,12 @@ import edu.altair.cv.repositories.ExperienciaRepository;
 import edu.altair.cv.repositories.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Servicio encargado de gestionar las experiencias laborales
+ *
+ * @author csi26-denis
+ * @version 2026
+ */
 @Service
 @RequiredArgsConstructor
 public class ExperienciaService
@@ -23,6 +29,12 @@ public class ExperienciaService
 	private final UsuarioRepository userRepo;
 	private final ExperienciaMapper mapper;
 	
+	/**
+	 * Metodo para obtener las experiencias de un usuario
+	 *
+	 * @param idUsuario identificador del usuario
+	 * @return lista de experiencias en formato DTO
+	 */
 	@Transactional(readOnly = true)
 	public List<ExperienciaRespForm> obtenerExpsUsuarios(Long idUsuario)
 	{
@@ -32,6 +44,13 @@ public class ExperienciaService
 	               .toList();
 	}
 	
+	/**
+	 * Metodo para registrar una nueva experiencia laboral
+	 *
+	 * @param idUsuario identificador del usuario propietario
+	 * @param requestDto formulario con los datos de la experiencia
+	 * @return experiencia creada en formato DTO
+	 */
 	@Transactional
 	public ExperienciaRespForm crear(Long idUsuario, ExperienciaForm requestDto)
 	{
@@ -48,6 +67,13 @@ public class ExperienciaService
         return mapper.toExpResponseDto(guardado);
 	}
 	
+	/**
+	 * Metodo para actualizar una experiencia laboral
+	 *
+	 * @param idExp identificador de la experiencia
+	 * @param dto formulario con los nuevos datos
+	 * @return experiencia actualizada en formato DTO
+	 */
 	@Transactional
 	public ExperienciaRespForm actualizar(Long idExp, ExperienciaForm dto) {
 
@@ -62,6 +88,11 @@ public class ExperienciaService
 	    return mapper.toExpResponseDto(actualizado);
 	}
 
+	/**
+	 * Metodo para eliminar una experiencia laboral
+	 *
+	 * @param id identificador de la experiencia que se desea eliminar
+	 */
 	@Transactional
 	public void eliminar(Long id)
 	{

@@ -15,6 +15,12 @@ import edu.altair.cv.repositories.FormacionRepository;
 import edu.altair.cv.repositories.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Servicio encargado de gestionar la formacion academica
+ *
+ * @author csi26-denis
+ * @version 2026
+ */
 @Service
 @RequiredArgsConstructor
 public class FormacionService
@@ -23,6 +29,12 @@ public class FormacionService
 	private final UsuarioRepository userRepo;
 	private final FormacionMapper mapper;
 	
+	/**
+	 * Metodo para obtener las formaciones de un usuario
+	 *
+	 * @param idUsuario identificador del usuario
+	 * @return lista de formaciones en formato DTO
+	 */
 	@Transactional(readOnly = true)
 	public List<FormacionRespForm> obtenerFormsUsuarios(Long idUsuario)
 	{
@@ -32,6 +44,13 @@ public class FormacionService
 	               .toList();
 	}
 	
+	/**
+	 * Metodo para registrar una nueva formacion academica
+	 *
+	 * @param idUsuario identificador del usuario propietario
+	 * @param requestDto formulario con los datos de la formacion
+	 * @return formacion creada en formato DTO
+	 */
 	@Transactional
 	public FormacionRespForm crear(Long idUsuario, FormacionForm requestDto)
 	{
@@ -48,6 +67,13 @@ public class FormacionService
         return mapper.toFormResponseDto(guardado);
 	}
 	
+	/**
+	 * Metodo para actualizar una formacion academica
+	 *
+	 * @param idForm identificador de la formacion
+	 * @param dto formulario con los nuevos datos
+	 * @return formacion actualizada en formato DTO
+	 */
 	@Transactional
 	public FormacionRespForm actualizar(Long idForm, FormacionForm dto) {
 
@@ -63,6 +89,11 @@ public class FormacionService
 	}
 
 	
+	/**
+	 * Metodo para eliminar una formacion academica
+	 *
+	 * @param id identificador de la formacion que se desea eliminar
+	 */
 	@Transactional
 	public void eliminar(Long id)
 	{

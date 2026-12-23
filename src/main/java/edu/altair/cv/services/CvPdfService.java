@@ -15,15 +15,36 @@ import edu.altair.cv.dtos.responses.ExperienciaRespForm;
 import edu.altair.cv.dtos.responses.FormacionRespForm;
 import edu.altair.cv.models.Usuario;
 
+/**
+ * Servicio encargado de generar el currículum en formato PDF
+ *
+ * @author csi26-denis
+ * @version 2026
+ */
 @Service
 public class CvPdfService {
 
     private final SpringTemplateEngine templateEngine;
 
+    /**
+     * Constructor del servicio de generacion de PDF
+     *
+     * @param templateEngine motor utilizado para procesar las plantillas Thymeleaf
+     */
     public CvPdfService(SpringTemplateEngine templateEngine) {
         this.templateEngine = templateEngine;
     }
 
+    /**
+     * Metodo para generar un PDF con los datos del currículum
+     *
+     * @param usuario usuario propietario del currículum
+     * @param experiencias lista de experiencias laborales
+     * @param formaciones lista de formaciones academicas
+     * @param aptitudes lista de aptitudes del usuario
+     * @return contenido del documento PDF en bytes
+     * @throws IOException si ocurre un error durante la conversion
+     */
     public byte[] generarPdf(
             Usuario usuario,
             List<ExperienciaRespForm> experiencias,

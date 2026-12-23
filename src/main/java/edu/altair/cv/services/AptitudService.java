@@ -15,6 +15,12 @@ import edu.altair.cv.repositories.AptitudRepository;
 import edu.altair.cv.repositories.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Servicio encargado de gestionar las aptitudes de los usuarios
+ *
+ * @author csi26-denis
+ * @version 2026
+ */
 @Service
 @RequiredArgsConstructor
 public class AptitudService
@@ -23,6 +29,12 @@ public class AptitudService
 	private final UsuarioRepository userRepo;
 	private final AptitudMapper mapper;
 	
+	/**
+	 * Metodo para obtener las aptitudes de un usuario
+	 *
+	 * @param idUsuario identificador del usuario
+	 * @return lista de aptitudes en formato DTO
+	 */
 	@Transactional(readOnly = true)
 	public List<AptitudRespForm> obtenerAptsUsuarios(Long idUsuario)
 	{
@@ -32,6 +44,13 @@ public class AptitudService
 	               .toList();
 	}
 	
+	/**
+	 * Metodo para registrar una nueva aptitud
+	 *
+	 * @param idUsuario identificador del usuario propietario
+	 * @param requestDto formulario con los datos de la aptitud
+	 * @return aptitud creada en formato DTO
+	 */
 	@Transactional
 	public AptitudRespForm crear(Long idUsuario, AptitudForm requestDto)
 	{
@@ -48,6 +67,13 @@ public class AptitudService
         return mapper.toAptResponseDto(guardado);
 	}
 	
+	/**
+	 * Metodo para actualizar una aptitud existente
+	 *
+	 * @param idExp identificador de la aptitud
+	 * @param dto formulario con los nuevos datos
+	 * @return aptitud actualizada en formato DTO
+	 */
 	@Transactional
 	public AptitudRespForm actualizar(Long idExp, AptitudForm dto) {
 
@@ -62,6 +88,11 @@ public class AptitudService
 	    return mapper.toAptResponseDto(actualizado);
 	}
 
+	/**
+	 * Metodo para eliminar una aptitud
+	 *
+	 * @param id identificador de la aptitud que se desea eliminar
+	 */
 	@Transactional
 	public void eliminar(Long id)
 	{

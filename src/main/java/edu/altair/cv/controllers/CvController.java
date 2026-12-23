@@ -32,6 +32,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+/**
+ * Controlador encargado de gestionar el editor del currículum y su descarga
+ *
+ * @author csi26-denis
+ * @version 2026
+ */
 @Controller
 @RequiredArgsConstructor
 public class CvController
@@ -43,6 +49,13 @@ public class CvController
     private final FormacionService formacionService;
     private final CvPdfService cvPdfService;
 
+    /**
+     * Metodo para mostrar el editor con los datos del usuario autenticado
+     *
+     * @param authentication datos de autenticacion del usuario
+     * @param model modelo utilizado para enviar datos a la vista
+     * @return nombre de la vista del editor
+     */
     @GetMapping("/cv")
     public String mostrarEditor(Authentication authentication, Model model) {
 
@@ -74,6 +87,14 @@ public class CvController
         return "cv/editor";
     }
     
+    /**
+     * Metodo para registrar una experiencia laboral
+     *
+     * @param experienciaForm formulario con los datos de la experiencia
+     * @param authentication datos de autenticacion del usuario
+     * @param redirectAttributes atributos para mostrar el mensaje de confirmacion
+     * @return redireccion a la vista del editor
+     */
     @PostMapping("/cv/experiencia")
     public String crearExperiencia(
             @ModelAttribute("experienciaForm") ExperienciaForm experienciaForm,
@@ -94,6 +115,14 @@ public class CvController
         return "redirect:/cv";
     }
     
+    /**
+     * Metodo para registrar una formacion academica
+     *
+     * @param formacionForm formulario con los datos de la formacion
+     * @param authentication datos de autenticacion del usuario
+     * @param redirectAttributes atributos para mostrar el mensaje de confirmacion
+     * @return redireccion a la vista del editor
+     */
     @PostMapping("/cv/educacion")
     public String crearFormacion(
             @ModelAttribute("formacionForm") FormacionForm formacionForm,
@@ -114,6 +143,14 @@ public class CvController
         return "redirect:/cv";
     }
     
+    /**
+     * Metodo para registrar una aptitud
+     *
+     * @param aptitudForm formulario con los datos de la aptitud
+     * @param authentication datos de autenticacion del usuario
+     * @param redirectAttributes atributos para mostrar el mensaje de confirmacion
+     * @return redireccion a la vista del editor
+     */
     @PostMapping("/cv/aptitudes")
     public String crearAptitud(
             @ModelAttribute("aptitudForm") AptitudForm aptitudForm,
@@ -134,6 +171,13 @@ public class CvController
         return "redirect:/cv";
     }
     
+    /**
+     * Metodo para generar y descargar el currículum en formato PDF
+     *
+     * @param authentication datos de autenticacion del usuario
+     * @return respuesta con el archivo PDF y sus cabeceras HTTP
+     * @throws IOException si ocurre un error al generar el documento
+     */
     @PostMapping("/cv/generar-pdf")
     public ResponseEntity<byte[]> generarPdf(Authentication authentication)
             throws IOException {
