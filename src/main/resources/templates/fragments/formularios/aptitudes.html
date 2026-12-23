@@ -1,79 +1,138 @@
+
 <section class="cv-section" th:fragment="formulario">
-    
+
     <details class="cv-section-option">
-        
+
         <!-- Cabecera desplegable -->
         <summary class="cv-section-header">
-            
+
             <span class="section-icon" aria-hidden="true">
-                <img th:src="@{/img/icono-aptitudes.png}" alt="Icono - Aptitudes">
+                <img th:src="@{/img/icono-aptitudes.png}" alt="">
             </span>
 
             <span class="section-heading">
                 <strong>Habilidades</strong>
                 <small>Aptitudes e información adicional</small>
             </span>
+
         </summary>
 
-        <form th:action="@{/cv/aptitudes}"
-              method="post"
-              enctype="multipart/form-data"
-              class="cv-form">
-              
-             <div class="form-layout">
-              	 <!-- Campos personales -->
-                <div class="form-fields">
-					<fieldset>
-	                    <div class="form-group">
-	                        <label for="aptitud">Aptitud</label>
-	                        <input type="text"
-	                               id="aptitud"
-	                               name="aptitud"
-	                               placeholder="Ej. Java, Angular, MySQL"
-	                               required>
-	                    </div>
-	                    
-	                    <fieldset class="additional-info">
+        <!-- Información adicional -->
+        <fieldset class="additional-info">
 
-						    <legend>Información adicional</legend>
-						
-						    <div class="switch-group">
-						
-						        <!-- Carnet de conducir -->
-						        <div class="switch-option">
-						            <input type="checkbox"
-						                   id="carnet"
-						                   name="carnetConducir"
-						                   value="true"
-						                   role="switch">
-						
-						            <label for="carnet">Carnet de conducir</label>
-						        </div>
-						
-						        <!-- Vehículo propio -->
-						        <div class="switch-option">
-						            <input type="checkbox"
-						                   id="vehiculo"
-						                   name="vehiculoPropio"
-						                   value="true"
-						                   role="switch">
-						
-						            <label for="vehiculo">Vehículo propio</label>
-						        </div>
-						
-						    </div>
-						
-						</fieldset>
-						
-	                 </fieldset>
+            <legend>Información adicional</legend>
+
+            <div class="switch-group">
+
+                <!-- Carnet de conducir -->
+                <div class="switch-option">
+
+                    <input type="checkbox"
+                           id="carnet-conducir"
+                           name="carnetConducir"
+                           value="true"
+                           role="switch">
+
+                    <label for="carnet-conducir">
+                        Carnet de conducir
+                    </label>
+
                 </div>
-              </div>
-          	  <!-- Acciones -->
-             <div class="form-actions"> 
-                 <button type="submit">
-                    + Añadir Aptitud
-                </button> 
-             </div>   
-        </form>
+
+                <!-- Vehículo propio -->
+                <div class="switch-option">
+
+                    <input type="checkbox"
+                           id="vehiculo-propio"
+                           name="vehiculoPropio"
+                           value="true"
+                           role="switch">
+
+                    <label for="vehiculo-propio">
+                        Vehículo propio
+                    </label>
+
+                </div>
+
+            </div>
+
+        </fieldset>
+
+        <!-- Listado de aptitudes -->
+        <div th:if="${!#lists.isEmpty(aptitudes)}">
+
+            <div class="element-list">
+
+                <th:block th:each="apt : ${aptitudes}">
+                    <div th:replace="~{fragments/tarjeta-aptitud :: tarjeta(${apt})}">
+                    </div>
+                </th:block>
+
+            </div>
+
+        </div>
+
+        <!-- Gestión del formulario -->
+        <div class="element-manager">
+
+            <button type="button"
+                    class="btn-add-element"
+                    data-add-text="+ Añadir aptitud"
+                    th:if="${!#lists.isEmpty(aptitudes)}">
+
+                + Añadir aptitud
+
+            </button>
+
+            <div class="element-form-container"
+                 th:classappend="${!#lists.isEmpty(aptitudes)} ? ' is-hidden' : ''">
+
+                <!-- Formulario de nueva aptitud -->
+                <form th:action="@{/cv/aptitudes}"
+                      method="post"
+                      class="cv-form">
+
+                    <div class="form-layout">
+
+                        <div class="form-fields">
+
+                            <fieldset>
+
+                                <div class="form-group">
+
+                                    <label for="aptitud">
+                                        Aptitud
+                                    </label>
+
+                                    <input type="text"
+                                           id="aptitud"
+                                           name="aptitud"
+                                           placeholder="Ej. Java, Angular, MySQL"
+                                           required>
+
+                                </div>
+
+                            </fieldset>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Acciones -->
+                    <div class="form-actions">
+
+                        <button type="submit">
+                            Añadir aptitud
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
     </details>
+
 </section>

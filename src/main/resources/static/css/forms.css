@@ -379,6 +379,13 @@
     padding: 20px;
 }
 
+.element-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+}
+
 /* TARJETA DE EXPERIENCIA */
 
 .experience-card {
@@ -462,29 +469,55 @@
 }
 
 /* diseño de prueba */
-.experience-manager {
-    display: flex;
-    justify-content: flex-end;
-    padding: 0 20px 20px;
-}
-.experience-manager {
+/* .experience-manager { */
+/*     display: flex; */
+/*     flex-direction: column; */
+/*     align-items: flex-end; */
+/*     padding: 0 20px 20px; */
+/* } */
+
+/* .btn-add-experience { */
+/*     width: fit-content; */
+/*     align-self: flex-end; */
+/*     margin-bottom: 1rem; */
+/* } */
+
+/* .experience-form-container { */
+/*     width: 100%; */
+/* } */
+
+/* .experience-form-container.is-hidden { */
+/*     display: none; */
+/* } */
+
+/* .is-hidden { */
+/*     display: none; */
+/* } */
+
+
+/* diseño genericos para todos los formularios */
+.element-manager {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     padding: 0 20px 20px;
 }
 
-.btn-add-experience {
+.btn-add-element {
     width: fit-content;
     align-self: flex-end;
     margin-bottom: 1rem;
 }
 
-.experience-form-container {
+.element-form-container {
     width: 100%;
 }
 
-.experience-form-container.is-hidden {
+.element-form-container.is-hidden {
+    display: none;
+}
+
+.is-hidden {
     display: none;
 }
 

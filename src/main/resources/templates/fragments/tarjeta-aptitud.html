@@ -1,0 +1,39 @@
+<div class="element-card"
+     th:fragment="tarjeta(apt)">
+
+    <div class="element-info">
+
+        <div class="element-initials"
+             aria-hidden="true">
+            <span>
+                APT
+            </span>
+        </div>
+
+        <div class="element-details">
+
+            <strong th:text="${apt.descripcion}">
+                Titulación
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="element-actions">
+
+        <button type="button"
+                aria-label="Editar aptitud">
+            <!-- Icono de editar -->
+            
+        </button>
+
+        <button type="button"
+                aria-label="Eliminar aptitud">
+            <!-- Icono de eliminar -->
+            
+        </button>
+
+    </div>
+
+</div>

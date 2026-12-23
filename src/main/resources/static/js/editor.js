@@ -55,23 +55,72 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-const addExperienceButton = document.getElementById("btn-add-experience");
-const experienceFormContainer = document.getElementById("experience-form-container");
+//const addExperienceButton = document.getElementById("btn-add-experience");
+//const experienceFormContainer = document.getElementById("experience-form-container");
+//
+//if (addExperienceButton && experienceFormContainer) {
+//
+//    addExperienceButton.addEventListener("click", () => {
+//
+//        experienceFormContainer.classList.toggle("is-hidden");
+//
+//        const isHidden = experienceFormContainer.classList.contains("is-hidden");
+//
+//        addExperienceButton.textContent = isHidden
+//            ? "+ Añadir experiencia"
+//            : "Cancelar";
+//
+//        if (!isHidden) {
+//            experienceFormContainer.querySelector("input")?.focus();
+//        }
+//    });
+//}
+//
+//const addButton = document.getElementById("btn-add-element");
+//const elementFormContainer = document.getElementById("element-form-container");
+//
+//if (addButton && elementFormContainer) {
+//
+//    addButton.addEventListener("click", () => {
+//
+//        elementFormContainer.classList.toggle("is-hidden");
+//
+//        const isHidden = elementFormContainer.classList.contains("is-hidden");
+//
+//        addButton.textContent = isHidden
+//            ? "+ Añadir nueva"
+//            : "Cancelar";
+//
+//        if (!isHidden) {
+//            elementFormContainer.querySelector("input")?.focus();
+//        }
+//    });
+//}
 
-if (addExperienceButton && experienceFormContainer) {
+// BOTONES PARA MOSTRAR Y OCULTAR FORMULARIOS
 
-    addExperienceButton.addEventListener("click", () => {
+const addButtons = document.querySelectorAll(".btn-add-element");
 
-        experienceFormContainer.classList.toggle("is-hidden");
+addButtons.forEach(button => {
 
-        const isHidden = experienceFormContainer.classList.contains("is-hidden");
+    const formContainer = button.nextElementSibling;
 
-        addExperienceButton.textContent = isHidden
-            ? "+ Añadir experiencia"
+    if (!formContainer) return;
+
+    button.addEventListener("click", () => {
+
+        formContainer.classList.toggle("is-hidden");
+
+        const isHidden = formContainer.classList.contains("is-hidden");
+
+        button.textContent = isHidden
+            ? button.dataset.addText
             : "Cancelar";
 
         if (!isHidden) {
-            experienceFormContainer.querySelector("input")?.focus();
+            formContainer.querySelector("input")?.focus();
         }
+
     });
-}
+
+});
