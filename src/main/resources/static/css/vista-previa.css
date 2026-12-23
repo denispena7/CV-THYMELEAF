@@ -1,0 +1,176 @@
+/* DOCUMENTO DEL CURRÍCULUM  */
+
+.cv-document {
+    width: 100%;
+    max-width: 595px;
+    min-height: 842px;
+    padding: 42px 44px;
+    background-color: #ffffff;
+    color: #263445;
+    font-family: Arial, Helvetica, sans-serif;
+    box-shadow: 0 4px 18px rgba(29, 65, 107, 0.12);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/*  CABECERA */
+
+.cv-document-header {
+    padding-bottom: 22px;
+    border-bottom: 2px solid #1d416b;
+}
+
+.cv-document-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #2e83bd;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.cv-document-header h1 {
+    margin: 0;
+    color: #1d416b;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* SECCIONES */
+
+.cv-document-section {
+    margin-top: 25px;
+}
+
+.cv-document-section h2 {
+    margin: 0 0 15px;
+    padding-bottom: 7px;
+    color: #1d416b;
+    border-bottom: 1px solid #dce5ed;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+/* INFORMACIÓN DE CONTACTO */
+
+.cv-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
+}
+
+.cv-contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-size: 11px;
+}
+
+.cv-field-label {
+    color: #718096;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* EXPERIENCIA Y FORMACIÓN */
+
+.cv-entry {
+    margin-bottom: 19px;
+}
+
+.cv-entry:last-child {
+    margin-bottom: 0;
+}
+
+.cv-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.cv-entry-header h3 {
+    margin: 0;
+    color: #263445;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cv-entry-subtitle {
+    margin: 3px 0 0;
+    color: #2e83bd;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.cv-entry-date {
+    flex-shrink: 0;
+    color: #718096;
+    font-size: 9px;
+    text-align: right;
+}
+
+.cv-entry-location {
+    margin: 5px 0 0;
+    color: #718096;
+    font-size: 10px;
+}
+
+/* HABILIDADES Y APTITUDES */
+
+.cv-skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cv-skills-list li {
+    padding: 5px 10px;
+    color: #1d416b;
+    background-color: #f0f5f9;
+    border: 1px solid #dce5ed;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+/* PIE DEL DOCUMENTO*/
+
+.cv-document-footer {
+    margin-top: 35px;
+    padding-top: 10px;
+    border-top: 1px solid #dce5ed;
+    color: #a0aec0;
+    font-size: 9px;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .cv-document {
+        min-height: auto;
+        padding: 28px 22px;
+    }
+
+    .cv-contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cv-entry-header {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .cv-entry-date {
+        text-align: left;
+    }
+}

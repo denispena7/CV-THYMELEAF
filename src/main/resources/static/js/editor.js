@@ -54,49 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-
-//const addExperienceButton = document.getElementById("btn-add-experience");
-//const experienceFormContainer = document.getElementById("experience-form-container");
-//
-//if (addExperienceButton && experienceFormContainer) {
-//
-//    addExperienceButton.addEventListener("click", () => {
-//
-//        experienceFormContainer.classList.toggle("is-hidden");
-//
-//        const isHidden = experienceFormContainer.classList.contains("is-hidden");
-//
-//        addExperienceButton.textContent = isHidden
-//            ? "+ Añadir experiencia"
-//            : "Cancelar";
-//
-//        if (!isHidden) {
-//            experienceFormContainer.querySelector("input")?.focus();
-//        }
-//    });
-//}
-//
-//const addButton = document.getElementById("btn-add-element");
-//const elementFormContainer = document.getElementById("element-form-container");
-//
-//if (addButton && elementFormContainer) {
-//
-//    addButton.addEventListener("click", () => {
-//
-//        elementFormContainer.classList.toggle("is-hidden");
-//
-//        const isHidden = elementFormContainer.classList.contains("is-hidden");
-//
-//        addButton.textContent = isHidden
-//            ? "+ Añadir nueva"
-//            : "Cancelar";
-//
-//        if (!isHidden) {
-//            elementFormContainer.querySelector("input")?.focus();
-//        }
-//    });
-//}
-
 // BOTONES PARA MOSTRAR Y OCULTAR FORMULARIOS
 
 const addButtons = document.querySelectorAll(".btn-add-element");
@@ -125,6 +82,7 @@ addButtons.forEach(button => {
 
 });
 
+// ESTILOS TOAST CONFIRMACIÓN ALTA CORRECTA
 const toast = document.querySelector("#toast");
 
 if (toast) {

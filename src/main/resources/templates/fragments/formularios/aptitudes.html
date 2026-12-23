@@ -17,47 +17,6 @@
 
         </summary>
 
-        <!-- Información adicional -->
-        <fieldset class="additional-info">
-
-            <legend>Información adicional</legend>
-
-            <div class="switch-group">
-
-                <!-- Carnet de conducir -->
-                <div class="switch-option">
-
-                    <input type="checkbox"
-                           id="carnet-conducir"
-                           name="carnetConducir"
-                           value="true"
-                           role="switch">
-
-                    <label for="carnet-conducir">
-                        Carnet de conducir
-                    </label>
-
-                </div>
-
-                <!-- Vehículo propio -->
-                <div class="switch-option">
-
-                    <input type="checkbox"
-                           id="vehiculo-propio"
-                           name="vehiculoPropio"
-                           value="true"
-                           role="switch">
-
-                    <label for="vehiculo-propio">
-                        Vehículo propio
-                    </label>
-
-                </div>
-
-            </div>
-
-        </fieldset>
-
         <!-- Listado de aptitudes -->
         <div th:if="${!#lists.isEmpty(aptitudes)}">
 

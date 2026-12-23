@@ -1,18 +1,18 @@
 /* SECCIÓN DEL CURRÍCULUM */
-
 .cv-section {
-    width: 100%;
-    background-color: #ffffff;
+    margin-bottom: 20px;
+    padding: 0;
+    background: transparent;
 }
 
-/* Tarjeta desplegable */
+/* Tarjeta desplegable */ 
 
 .cv-section-option {
-    width: 100%;
-    margin-bottom: 18px;
-    background-color: #ffffff;
-    border: 1px solid #dfe5ec;
-    border-radius: 12px;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
     overflow: hidden;
 }
 
@@ -29,6 +29,7 @@
     color: #17365d;
     background-color: #ffffff;
     transition: background-color 0.2s ease;
+    margin: 0;
 }
 
 /* Ocultar marcador predeterminado */
@@ -185,161 +186,6 @@
     box-shadow: 0 0 0 3px rgba(46, 131, 189, 0.15);
 }
 
-/* IMAGEN DE PERFIL */
-
-.profile-photo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-}
-
-.profile-photo > label:first-child {
-    align-self: flex-start;
-}
-
-.photo-preview {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 110px;
-    height: 110px;
-    border: 1px solid #cbd9e6;
-    border-radius: 50%;
-    background-color: #f0f5fa;
-    color: #829db5;
-    font-size: 32px;
-}
-
-.photo-upload {
-    color: #1d416b;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.profile-photo input[type="file"] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
-.profile-photo input[type="file"]:focus-visible + small {
-    outline: 2px solid #2e83bd;
-}
-
-.profile-photo small {
-    color: #718096;
-    font-size: 0.75rem;
-}
-
-/* INFORMACIÓN ADICIONAL APTITUDES */
-
-
-.additional-info {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 20px;
-    border: none;
-    border-top: 1px solid #dfe5ec;
-    border-radius: 0;
-    margin: 0;
-}
-
-.additional-info legend {
-    padding: 0;
-    color: #263445;
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-}
-
-/* Distribución de los interruptores */
-
-.switch-group {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-.switch-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-}
-
-/* Interruptor */
-
-.switch-option input[type="checkbox"] {
-    appearance: none;
-    position: relative;
-    width: 44px;
-    height: 25px;
-    flex-shrink: 0;
-    margin: 0;
-    border: none;
-    border-radius: 20px;
-    background-color: #cbd5df;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-/* Círculo interior */
-
-.switch-option input[type="checkbox"]::before {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 19px;
-    height: 19px;
-    border-radius: 50%;
-    background-color: #ffffff;
-    transition: transform 0.2s ease;
-}
-
-/* Estado activado */
-
-.switch-option input[type="checkbox"]:checked {
-    background-color: #21669e;
-}
-
-.switch-option input[type="checkbox"]:checked::before {
-    transform: translateX(19px);
-}
-
-/* Etiquetas */
-
-.switch-option label {
-    color: #263445;
-    font-size: 0.95rem;
-    font-weight: 500;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-/* Accesibilidad: foco de teclado */
-
-.switch-option input[type="checkbox"]:focus-visible {
-    outline: 3px solid rgba(46, 131, 189, 0.35);
-    outline-offset: 3px;
-}
-
-/* Estado deshabilitado */
-
-.switch-option input[type="checkbox"]:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
 /* ACCIONES DEL FORMULARIO */
 
 .form-actions {
@@ -405,8 +251,6 @@
 .is-hidden {
     display: none;
 }
-
-/* aqui termina el diseño de prueba */
 
 /* DISEÑO RESPONSIVE */
 

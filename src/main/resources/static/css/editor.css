@@ -205,6 +205,177 @@
     font-weight: 600;
 }
 
+/* Estilos vista previa cv */
+/* Distribución de la vista previa */
+.preview-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+    gap: 30px;
+
+    width: 100%;
+}
+
+/* Contenido principal */
+.cv-preview {
+    min-width: 0;
+}
+
+.cv-preview h2 {
+    margin-bottom: 8px;
+}
+
+.cv-preview > p {
+    margin-bottom: 16px;
+    color: var(--color-text-secondary);
+}
+
+/* Panel lateral */
+.preview-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    min-width: 0;
+}
+
+/* Contenedor del documento */
+.preview-document-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: 100%;
+    min-height: 650px;
+
+    padding: 30px 20px;
+
+    background-color: #eef3f8;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+/* Documento A4 */
+.cv-document {
+    width: 100%;
+    max-width: 595px;
+    min-height: 842px;
+
+    padding: 40px;
+
+    background-color: #ffffff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
+}
+
+/* Tarjeta de acciones */
+.preview-actions {
+    padding: 24px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+
+    box-shadow: var(--shadow);
+}
+
+.preview-label {
+    display: block;
+    margin-bottom: 18px;
+
+    color: var(--color-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.preview-actions h2 {
+    margin-bottom: 12px;
+}
+
+.preview-actions p {
+    margin-bottom: 20px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+.preview-action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.preview-action-buttons form {
+    width: 100%;
+}
+
+.preview-action-buttons button {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+/* Generar CV */
+.btn-generate-cv {
+    background-color: var(--color-primary);
+    color: white;
+    border: 1px solid var(--color-primary);
+}
+
+/* /* Guardar CV */ */
+/* .btn-save-cv { */
+/*     background-color: white; */
+/*     color: var(--color-primary); */
+/*     border: 1px solid var(--color-border); */
+/* } */
+
+/* Volver al editor */
+.btn-back-editor {
+    width: 100%;
+    min-height: 48px;
+
+    background-color: white;
+    color: var(--color-primary);
+
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+
+    cursor: pointer;
+}
+
+@media (max-width: 950px) {
+
+    .preview-layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .preview-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-sidebar {
+        grid-row: 1;
+    }
+
+    .preview-document-container {
+        padding: 20px 12px;
+    }
+
+    .cv-document {
+        padding: 24px;
+    }
+
+}
+/* Fin estilos vista previa cv */
+
 /* DISEÑO RESPONSIVE */
 
 @media (max-width: 950px) {

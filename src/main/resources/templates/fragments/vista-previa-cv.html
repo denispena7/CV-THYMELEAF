@@ -1,6 +1,158 @@
-<section class=""
-	 th:fragment="documento"
-     aria-label="Secciones del editor de currículum">
-     
-     <h1>Esta es la vista del documento generado.</h1>
+<section class="cv-document"
+         th:fragment="documento"
+         aria-label="Currículum profesional">
+
+    <!-- Cabecera del currículum -->
+    <header class="cv-document-header">
+
+        <span class="cv-document-label">CURRÍCULUM VITAE</span>
+
+        <h1 th:text="${usuario.nombre + ' ' + usuario.apellidos}">
+            Nombre Apellidos
+        </h1>
+
+    </header>
+
+    <!-- Información de contacto -->
+    <section class="cv-document-section"
+             aria-labelledby="contact-title">
+
+        <h2 id="contact-title">Información de contacto</h2>
+
+        <div class="cv-contact-grid">
+
+            <div class="cv-contact-item">
+                <span class="cv-field-label">Correo electrónico</span>
+                <span th:text="${usuario.email}">correo@gmail.com</span>
+            </div>
+
+            <div class="cv-contact-item">
+                <span class="cv-field-label">Teléfono</span>
+                <span th:text="${usuario.telefono}">600 000 000</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Experiencia profesional -->
+    <section th:if="${!#lists.isEmpty(experiencias)}"
+             class="cv-document-section"
+             aria-labelledby="experience-title">
+
+        <h2 id="experience-title">Experiencia profesional</h2>
+
+        <div class="cv-entry"
+             th:each="exp : ${experiencias}">
+
+            <div class="cv-entry-header">
+
+                <div>
+                    <h3 th:text="${exp.puesto}">Puesto</h3>
+
+                    <p class="cv-entry-subtitle"
+                       th:text="${exp.empresa}">
+                        Empresa
+                    </p>
+                </div>
+
+                <span class="cv-entry-date">
+
+                    <span th:text="${#temporals.format(exp.fechaInicio, 'dd/MM/yyyy')}">
+                        01/01/2024
+                    </span>
+
+                    <span> - </span>
+
+                    <span th:if="${exp.esActual}">Actualidad</span>
+
+                    <span th:unless="${exp.esActual}"
+                          th:text="${#temporals.format(exp.fechaFin, 'dd/MM/yyyy')}">
+                        01/01/2025
+                    </span>
+
+                </span>
+
+            </div>
+
+            <p class="cv-entry-location"
+               th:if="${exp.ciudad != null and !#strings.isEmpty(exp.ciudad)}"
+               th:text="${exp.ciudad}">
+                Ciudad
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Formación académica -->
+    <section th:if="${!#lists.isEmpty(formaciones)}"
+             class="cv-document-section"
+             aria-labelledby="education-title">
+
+        <h2 id="education-title">Formación académica</h2>
+
+        <div class="cv-entry"
+             th:each="formacion : ${formaciones}">
+
+            <div class="cv-entry-header">
+
+                <div>
+                    <h3 th:text="${formacion.titulo}">
+                        Titulación
+                    </h3>
+
+                    <p class="cv-entry-subtitle"
+                       th:text="${formacion.centro}">
+                        Centro educativo
+                    </p>
+                </div>
+
+                <span class="cv-entry-date">
+
+                    <span th:text="${#temporals.format(formacion.fechaInicio, 'dd/MM/yyyy')}">
+                        01/01/2022
+                    </span>
+
+                    <span> - </span>
+
+                    <span th:if="${formacion.estaEnCurso}">Actualidad</span>
+
+                    <span th:unless="${formacion.estaEnCurso}"
+                          th:text="${#temporals.format(formacion.fechaFin, 'dd/MM/yyyy')}">
+                        01/01/2024
+                    </span>
+
+                </span>
+
+            </div>
+
+            <p class="cv-entry-location"
+               th:if="${formacion.ubicacion != null and !#strings.isEmpty(formacion.ubicacion)}"
+               th:text="${formacion.ubicacion}">
+                Ciudad
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Habilidades y aptitudes -->
+    <section th:if="${!#lists.isEmpty(aptitudes)}"
+             class="cv-document-section"
+             aria-labelledby="skills-title">
+
+        <h2 id="skills-title">Habilidades y aptitudes</h2>
+
+        <ul class="cv-skills-list">
+
+            <li th:each="apt : ${aptitudes}"
+                th:text="${apt.descripcion}">
+                Java
+            </li>
+
+        </ul>
+
+    </section>
+
 </section>

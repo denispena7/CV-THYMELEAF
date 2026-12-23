@@ -21,14 +21,10 @@
     <link rel="stylesheet" th:href="@{/css/forms.css}">
     <link rel="stylesheet" th:href="@{/css/cards.css}">
     <link rel="stylesheet" th:href="@{/css/toast.css}">
+    <link rel="stylesheet" th:href="@{/css/vista-previa.css}">
 </head>
 
 <body>
-
-    <!-- Enlace de accesibilidad -->
-<!--     <a class="skip-link" href="#main-content"> -->
-<!--         Saltar al contenido principal -->
-<!--     </a> -->
 
     <!-- Cabecera global -->
     <header th:replace="~{fragments/header :: header}"></header>
@@ -69,12 +65,7 @@
 		                    <div th:replace="~{fragments/formularios/aptitudes :: formulario}"></div>
 		
 		                </div>
-		                
-<!-- 		                	<button type="button" -->
-<!-- 			                     class="btn-save-editor" -->
-<!-- 			                     data-view="editor"> -->
-<!-- 			                     Guardar CV -->
-<!-- 					     </button> -->
+		              
 		
 		            </section>
 		
@@ -85,49 +76,72 @@
 		
 		    </div>
 		
-		    <!-- Vista 2: Vista previa CV -->
-		
-		    <div id="view-preview"
-		         class="editor-view"
-		         hidden>
-		
-		        <div class="preview-layout">
-		
-		            <section class="cv-preview" aria-labelledby="preview-title">
-		
-		                <h2 id="preview-title">Revisa tu CV</h2>
-		
-		                <p>Comprueba cómo quedará el documento antes de generar el PDF.</p>
-		
-		                <!-- Documento del currículum -->
-		                <div th:replace="~{fragments/vista-previa-cv :: documento}"></div>
-		
-		            </section>
-		
-		            <!-- Acciones del documento -->
-		            <aside class="preview-actions">
-		
-		                <h2>Tu CV en PDF</h2>
-		
-		                <p>Genera el currículum cuando esté listo para compartir con empresas.</p>
-		
-		                <form th:action="@{/cv/generar-pdf}" method="post">
-		                    <button type="submit">
-		                        Generar CV
-		                    </button>
-		                </form>
-		
-		                <button type="button"
-		                        class="btn-back-editor"
-		                        data-view="editor">
-		                    Volver al editor
-		                </button>
-		
-		            </aside>
-		
-		        </div>
-		
-		    </div>
+			<!-- Vista 2: Vista previa CV -->
+			<div id="view-preview"
+			     class="editor-view"
+			     hidden>
+			
+			    <div class="preview-layout">
+			
+			        <!-- Contenido principal -->
+			        <section class="cv-preview"
+			                 aria-labelledby="preview-title">
+			
+			            <h2 id="preview-title">Revisa tu CV</h2>
+			
+			            <p>
+			                Comprueba cómo quedará el documento antes de generar el PDF.
+			            </p>
+			
+			            <!-- Contenedor visual del documento -->
+			            <div class="preview-document-container">
+			
+			                <div th:replace="~{fragments/vista-previa-cv :: documento}">
+			                </div>
+			
+			            </div>
+			
+			        </section>
+			
+			        <!-- Panel lateral -->
+			        <aside class="preview-sidebar"
+			               aria-label="Acciones del currículum">
+			
+			            <section class="preview-actions">
+			
+			                <span class="preview-label">
+			                    DOCUMENTO FINAL
+			                </span>
+			
+			                <h2>Tu CV en PDF</h2>
+			
+			                <p>
+			                    Genera el currículum cuando esté listo.
+			                </p>
+			
+			                <div class="preview-action-buttons">
+			
+			                    <form th:action="@{/cv/generar-pdf}" method="post">
+			                        <button type="submit" class="btn-generate-cv">
+			                            Descargar CV
+			                        </button>
+			                    </form>
+			
+			                </div>
+			
+			            </section>
+			
+			            <button type="button"
+			                    class="btn-back-editor"
+			                    data-view="editor">
+			                Volver al editor
+			            </button>
+			
+			        </aside>
+			
+			    </div>
+			
+			</div>
 		
 		</div>
 
