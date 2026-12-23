@@ -11,7 +11,7 @@
 
         <div class="profile-avatar" aria-hidden="true">
             <span th:text="${usuario.nombre.substring(0,1) + usuario.apellidos.substring(0,1)}">
-                JM
+                US
             </span>
         </div>
 
@@ -19,10 +19,6 @@
             <strong th:text="${usuario.nombre + ' ' + usuario.apellidos}">
                 Nombre Apellidos
             </strong>
-
-<!--             <span th:text="${usuario.perfil}"> -->
-<!--                 Perfil profesional -->
-<!--             </span> -->
         </div>
 
     </div>
@@ -58,6 +54,7 @@
 
     </ul>
     
+    <!-- Navegación a vista previa -->
  	<button type="button"
                   class="btn-save-editor"
                   data-view="preview">

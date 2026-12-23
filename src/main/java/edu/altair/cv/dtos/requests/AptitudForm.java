@@ -8,5 +8,5 @@ import lombok.Setter;
 public class AptitudForm
 {
     private Long id;
-    private String nombre;
+    private String descripcion;
 }

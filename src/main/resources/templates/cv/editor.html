@@ -7,6 +7,9 @@
 
     <title>Editor CV | Altair FP</title>
     
+    <meta name="description" content="Creador de CV del CRM para el C.E Altair">
+    <meta name="author" content="Denis Peña">
+    
     <link rel="icon" type="image/png" th:href="@{/img/altair-logo.png}">
 
     <link rel="stylesheet" th:href="@{/css/styles.css}">
@@ -17,14 +20,15 @@
     <link rel="stylesheet" th:href="@{/css/footer.css}">
     <link rel="stylesheet" th:href="@{/css/forms.css}">
     <link rel="stylesheet" th:href="@{/css/cards.css}">
+    <link rel="stylesheet" th:href="@{/css/toast.css}">
 </head>
 
 <body>
 
     <!-- Enlace de accesibilidad -->
-    <a class="skip-link" href="#main-content">
-        Saltar al contenido principal
-    </a>
+<!--     <a class="skip-link" href="#main-content"> -->
+<!--         Saltar al contenido principal -->
+<!--     </a> -->
 
     <!-- Cabecera global -->
     <header th:replace="~{fragments/header :: header}"></header>
@@ -39,23 +43,20 @@
     		<!-- Indicador de progreso -->
 	    <div th:replace="~{fragments/progreso-editor :: progreso}"></div>
 	    
-			<!-- Contenedor de las vistas -->
+		<!-- Contenedor de las vistas -->
 		<div class="editor-views">
 		
-		    <!-- Vista 1: Editor -->
+		    <!-- Vista 1: Editor del CV-->
 		
 		    <div id="view-editor" class="editor-view">
 		
 		        <div class="editor-layout">
 		
-		            <section class="editor-content"
-		                     aria-labelledby="editor-section-title">
+		            <section class="editor-content" aria-labelledby="editor-section-title">
 		
 		                <h2 id="editor-section-title">Edita tu CV</h2>
 		
-		                <p>
-		                    Abre un apartado para revisar o actualizar tus datos.
-		                </p>
+		                <p>Abre un apartado para revisar o actualizar tus datos.</p>
 		
 		                <div class="editor-sections">
 		
@@ -78,8 +79,7 @@
 		            </section>
 		
 		            <!-- Resumen lateral -->
-		            <aside th:replace="~{fragments/resumen-cv :: resumen}">
-		            </aside>
+		            <aside th:replace="~{fragments/resumen-cv :: resumen}"></aside>
 		
 		        </div>
 		
@@ -93,18 +93,14 @@
 		
 		        <div class="preview-layout">
 		
-		            <section class="cv-preview"
-		                     aria-labelledby="preview-title">
+		            <section class="cv-preview" aria-labelledby="preview-title">
 		
 		                <h2 id="preview-title">Revisa tu CV</h2>
 		
-		                <p>
-		                    Comprueba cómo quedará el documento antes de generar el PDF.
-		                </p>
+		                <p>Comprueba cómo quedará el documento antes de generar el PDF.</p>
 		
 		                <!-- Documento del currículum -->
-		                <div th:replace="~{fragments/vista-previa-cv :: documento}">
-		                </div>
+		                <div th:replace="~{fragments/vista-previa-cv :: documento}"></div>
 		
 		            </section>
 		
@@ -113,9 +109,7 @@
 		
 		                <h2>Tu CV en PDF</h2>
 		
-		                <p>
-		                    Genera el currículum cuando esté listo para compartir con empresas.
-		                </p>
+		                <p>Genera el currículum cuando esté listo para compartir con empresas.</p>
 		
 		                <form th:action="@{/cv/generar-pdf}" method="post">
 		                    <button type="submit">
@@ -140,5 +134,15 @@
     </main>
 	<footer th:replace="~{fragments/footer :: footer}"></footer>
 	<script th:src="@{/js/editor.js}" defer></script>
+	
+	<div th:if="${mensajeExito}"
+	     id="toast"
+	     class="toast toast-success"
+	     role="status"
+	     aria-live="polite">
+	
+	    <span th:text="${mensajeExito}"></span>
+
+	</div>
 </body>
 </html>

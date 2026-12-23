@@ -7,6 +7,9 @@
 
     <title>Iniciar sesión</title>
     
+    <meta name="description" content="Login para el CRM del C.E Altair">
+    <meta name="author" content="Denis Peña">
+    
     <link rel="icon" type="image/png" th:href="@{../img/altair-logo.png}">
 
     <link rel="stylesheet" th:href="@{/css/styles.css}">
@@ -16,12 +19,15 @@
 <body>
 
     <main>
+    
+    		<!-- Contenedor del formulario de login -->
         <section class="login-container" aria-labelledby="login-title">
 
             <h1 id="login-title">Iniciar sesión</h1>
 
             <p>Introduce tus credenciales para acceder a tu cuenta.</p>
 
+			<!-- Formulario de login -->
 			<form th:action="@{/login}" th:object="${usuario}" method="post">
 			
 			    <!-- Mensaje de error -->
@@ -30,34 +36,30 @@
 			    </div>
 			
 			    <!-- Mensaje de cierre de sesión -->
-			    <div th:if="${param.logout}" class="alert alert-success" role="status">
-			        <p>Has cerrado sesión correctamente.</p>
-			    </div>
+<!-- 			    <div th:if="${param.logout}" class="alert alert-success" role="status"> -->
+<!-- 			        <p>Has cerrado sesión correctamente.</p> -->
+<!-- 			    </div> -->
 			
 			    <!-- Campo de correo electrónico -->
 			    <div class="form-group">
 			        <label for="email">Correo electrónico</label>
-			
 			        <input
 			            type="email"
 			            id="email"
 			            th:field="*{email}"
 			            autocomplete="email"
-			            required
-			        >
+			            required>
 			    </div>
 			
 			    <!-- Campo de contraseña -->
 			    <div class="form-group">
 			        <label for="password">Contraseña</label>
-			
 			        <input
 			            type="password"
 			            id="password"
 			            th:field="*{contrasenia}"
 			            autocomplete="current-password"
-			            required
-			        >
+			            required>
 			    </div>
 			
 			    <button type="submit">
@@ -67,6 +69,7 @@
 			</form>
 
         </section>
+        
     </main>
 
 </body>

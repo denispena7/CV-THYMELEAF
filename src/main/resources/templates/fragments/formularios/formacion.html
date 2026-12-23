@@ -21,7 +21,7 @@
             <div class="element-list">
 
                 <th:block th:each="form : ${formaciones}">
-                    <div th:replace="~{fragments/tarjeta-formacion :: tarjeta(${form})}">
+                    <div th:replace="~{fragments/tarjetas/tarjeta-formacion :: tarjeta(${form})}">
                     </div>
                 </th:block>
 
@@ -49,73 +49,74 @@
                  th:classappend="${!#lists.isEmpty(formaciones)} ? ' is-hidden' : ''">
 
 			  <form th:action="@{/cv/educacion}"
-			              method="post"
-			              class="cv-form">
-			              
-			              <div class="form-layout">
-			              	 <!-- Campos personales -->
-			                <div class="form-fields">
-								<fieldset>
-				                    <div class="form-group">
-				                        <label for="centro">Nombre del centro</label>
-				                        <input type="text"
-				                               id="centro"
-				                               name="centro"
-				                               placeholder="Ej. Centro Educativo Altair"
-				                               required>
-				                    </div>
-				
-				                    <div class="form-group">
-				                        <label for="ciudad">Ciudad</label>
-				                        <input type="text"
-				                               id="ciudad"
-				                               name="ciudad"
-				                               placeholder="Ej. Sevilla"
-				                               required>
-				                    </div>
-				
-				                    <div class="form-group full-width">
-				                        <label for="titulo">Titulación</label>
-				                        <input type="text"
-				                               id="titulo"
-				                               name="titulo"
-				                               placeholder="Ej. Desarrollo de Aplicaciones Web"
-				                               required>
-				                    </div>
-				
-				                    <div class="form-group">
-				                        <label for="fecha-inicio">Fecha de Inicio</label>
-				                        <input type="month"
-				                               id="fecha-inicio"
-				                               name="fecha-inicio"
-				                               placeholder="Ej. 09-2024"
-				                               required>
-				                    </div>
-				
-				                    <div class="form-group">
-				                        <label for="fecha-fin">Fecha de fin</label>
-				                        <input type="month"
-				                               id="fecha-fin"
-				                               name="fecha-fin"
-				                               placeholder="Ej. 06-2026">
-				                    </div>
-				
-				                    <div class="form-group-check">
-				                        <input type="checkbox"
-				                               id="es-actual"
-				                               name="es-actual">
-				                        <label for="es-actual">Actualidad</label>
-				                    </div>
-								</fieldset>
-			                </div>
-			              </div>
-			          	  <!-- Acciones -->
-			             <div class="form-actions"> 
-			                 <button type="submit">
-			                    + Añadir Formación
-			                </button> 
-			             </div>
-			        </form>
+		  			 th:object="${formacionForm}"
+		              method="post"
+		              class="cv-form">
+		              
+		              <div class="form-layout">
+		              	 <!-- Campos personales -->
+		                <div class="form-fields">
+							<fieldset>
+			                    <div class="form-group">
+			                        <label for="centro">Nombre del centro</label>
+			                        <input type="text"
+			                               id="centro"
+			                               th:field="*{centro}"
+			                               placeholder="Ej. Centro Educativo Altair"
+			                               required>
+			                    </div>
+			
+			                    <div class="form-group">
+			                        <label for="ciudad">Ciudad</label>
+			                        <input type="text"
+			                               id="ciudad"
+			                               th:field="*{ubicacion}"
+			                               placeholder="Ej. Sevilla"
+			                               required>
+			                    </div>
+			
+			                    <div class="form-group full-width">
+			                        <label for="titulo">Titulación</label>
+			                        <input type="text"
+			                               id="titulo"
+			                               th:field="*{titulo}"
+			                               placeholder="Ej. Desarrollo de Aplicaciones Web"
+			                               required>
+			                    </div>
+			
+			                    <div class="form-group">
+			                        <label for="fecha-inicio">Fecha de Inicio</label>
+			                        <input type="date"
+			                               id="fecha-inicio"
+			                               th:field="*{fechaInicio}"
+			                               placeholder="Ej. 09-2024"
+			                               required>
+			                    </div>
+			
+			                    <div class="form-group">
+			                        <label for="fecha-fin">Fecha de fin</label>
+			                        <input type="date"
+			                               id="fecha-fin"
+			                               th:field="*{fechaFin}"
+			                               placeholder="Ej. 06-2026">
+			                    </div>
+			
+			                    <div class="form-group-check">
+			                        <input type="checkbox"
+			                               id="es-actual"
+			                               th:field="*{estaEnCurso}">
+			                        <label for="es-actual">Actualidad</label>
+			                    </div>
+							</fieldset>
+		                </div>
+		              </div>
+		          	  <!-- Acciones -->
+		             <div class="form-actions"> 
+		                 <button type="submit">
+		                    + Añadir Formación
+		                </button> 
+		             </div>
+			    </form>
 
             </div>
 

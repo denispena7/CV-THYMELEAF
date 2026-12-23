@@ -1,6 +1,6 @@
-
 <section class="cv-section" th:fragment="formulario">
 
+	<!-- Desplegable sección aptitudes -->
     <details class="cv-section-option">
 
         <!-- Cabecera desplegable -->
@@ -64,7 +64,7 @@
             <div class="element-list">
 
                 <th:block th:each="apt : ${aptitudes}">
-                    <div th:replace="~{fragments/tarjeta-aptitud :: tarjeta(${apt})}">
+                    <div th:replace="~{fragments/tarjetas/tarjeta-aptitud :: tarjeta(${apt})}">
                     </div>
                 </th:block>
 
@@ -89,6 +89,7 @@
 
                 <!-- Formulario de nueva aptitud -->
                 <form th:action="@{/cv/aptitudes}"
+                		  th:object="${aptitudForm}"
                       method="post"
                       class="cv-form">
 
@@ -105,8 +106,8 @@
                                     </label>
 
                                     <input type="text"
-                                           id="aptitud"
-                                           name="aptitud"
+                                           id="nombre"
+                                           th:field="*{descripcion}"
                                            placeholder="Ej. Java, Angular, MySQL"
                                            required>
 

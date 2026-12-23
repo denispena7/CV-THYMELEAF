@@ -1,0 +1,25 @@
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+
+    padding: 16px 24px;
+    border-radius: 10px;
+
+    background-color: #e8f5e9;
+    color: #256029;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+
+    opacity: 0;
+    transform: translateY(-10px);
+
+    transition: opacity 0.3s ease,
+                transform 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}

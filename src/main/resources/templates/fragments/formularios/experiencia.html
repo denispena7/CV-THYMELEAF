@@ -19,10 +19,10 @@
         <!-- Listado de experiencias -->
         <div th:if="${!#lists.isEmpty(experiencias)}">
 
-            <div class="experience-list">
+            <div class="element-list">
 
                 <th:block th:each="exp : ${experiencias}">
-                    <div th:replace="~{fragments/tarjeta-experiencia :: tarjeta(${exp})}">
+                    <div th:replace="~{fragments/tarjetas/tarjeta-experiencia :: tarjeta(${exp})}">
                     </div>
                 </th:block>
             </div>
@@ -49,6 +49,7 @@
                  th:classappend="${!#lists.isEmpty(experiencias)} ? ' is-hidden' : ''">
 
                 <form th:action="@{/cv/experiencia}"
+                		  th:object="${experienciaForm}"
                       method="post"
                       class="cv-form">
 
@@ -62,7 +63,7 @@
                                     <label for="puesto">Puesto</label>
                                     <input type="text"
                                            id="puesto"
-                                           name="puesto"
+                                           th:field="*{puesto}"
                                            placeholder="Ej. Docente"
                                            required>
                                 </div>
@@ -71,7 +72,7 @@
                                     <label for="empresa">Empresa</label>
                                     <input type="text"
                                            id="empresa"
-                                           name="empresa"
+                                           th:field="*{empresa}"
                                            placeholder="Ej. Centro Educativo Altair"
                                            required>
                                 </div>
@@ -80,30 +81,30 @@
                                     <label for="ciudad">Ciudad</label>
                                     <input type="text"
                                            id="ciudad"
-                                           name="ciudad"
+                                           th:field="*{ciudad}"
                                            placeholder="Ej. Sevilla"
                                            required>
                                 </div>
 
                                 <div class="form-group">
                                     <label for="fecha-inicio">Fecha de inicio</label>
-                                    <input type="month"
+                                    <input type="date"
                                            id="fecha-inicio"
-                                           name="fechaInicio"
+                                           th:field="*{fechaInicio}"
                                            required>
                                 </div>
 
                                 <div class="form-group">
                                     <label for="fecha-fin">Fecha de fin</label>
-                                    <input type="month"
+                                    <input type="date"
                                            id="fecha-fin"
-                                           name="fechaFin">
+                                           th:field="*{fechaFin}">
                                 </div>
 
                                 <div class="form-group-check">
                                     <input type="checkbox"
                                            id="es-actual"
-                                           name="esActual">
+                                           th:field="*{esActual}">
 
                                     <label for="es-actual">
                                         Es mi trabajo actual

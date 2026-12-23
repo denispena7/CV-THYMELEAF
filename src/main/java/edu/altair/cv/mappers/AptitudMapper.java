@@ -13,7 +13,7 @@ public class AptitudMapper
 	{
 		return new Aptitud(
 				dto.getId(),
-				dto.getNombre(),
+				dto.getDescripcion(),
 				null
 		);
 	}
@@ -28,6 +28,6 @@ public class AptitudMapper
 	
     public void actualizarAptitud(Aptitud apt, AptitudForm dto) 
     {
-        apt.setDescripcion(dto.getNombre());
+        apt.setDescripcion(dto.getDescripcion());
     }
 }

@@ -10,6 +10,7 @@
             </span>
         </div>
 
+		<!-- Resumen formación -->
         <div class="element-details">
 
             <strong th:text="${form.titulo}">
@@ -19,11 +20,11 @@
             <span>
                 <span th:text="${form.centro}">Centro Educativo</span>
                 ·
-                <span th:text="${form.fechaInicio}">Fecha inicio</span>
+                <span th:text="${#temporals.format(form.fechaInicio, 'dd/MM/yyyy')}">Fecha inicio</span>
                 —
                 <span th:if="${form.estaEnCurso}">Actualidad</span>
                 <span th:unless="${form.estaEnCurso}"
-                      th:text="${form.fechaFin}">
+                      th:text="${#temporals.format(form.fechaFin, 'dd/MM/yyyy')}">
                     Fecha fin
                 </span>
             </span>
@@ -32,6 +33,7 @@
 
     </div>
 
+	<!-- Edición y borrado -->
     <div class="element-actions">
 
         <button type="button"

@@ -124,3 +124,20 @@ addButtons.forEach(button => {
     });
 
 });
+
+const toast = document.querySelector("#toast");
+
+if (toast) {
+    requestAnimationFrame(() => {
+        toast.classList.add("show");
+    });
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+
+    }, 3000);
+}
